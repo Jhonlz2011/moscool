@@ -15,31 +15,31 @@ const faqs = [
 ];
 ---
 
-<section id="faqs" class="py-20 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
+<section id="faqs" class="py-20 lg:py-28 bg-white dark:bg-[#0A0F1A] border-t border-slate-200 dark:border-slate-800/80">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="max-w-2xl mb-12">
-      <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 block mb-2">
+    <div class="max-w-2xl mb-14" data-reveal>
+      <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 block mb-2 font-display">
         Dudas Frecuentes
       </span>
-      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight font-display">
         Preguntas Habituales de Nuestros Clientes
       </h2>
-      <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 leading-relaxed">
+      <p class="text-slate-600 dark:text-slate-400 text-sm mt-2.5 leading-relaxed">
         Respuestas directas sobre la visita técnica, diagnóstico en tu presencia y el respaldo de nuestra garantía por escrito.
       </p>
     </div>
 
     <!-- Smooth Zero-Jank Accordion -->
-    <div class="space-y-3.5">
+    <div class="space-y-4" data-stagger-parent>
       {faqs.map((faq) => (
-        <details class="group rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800/80 p-5 open:border-sky-500/40 dark:open:border-sky-500/40  shadow-sm">
+        <details class="group rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800/80 p-5 sm:p-6 open:border-blue-500/40 dark:open:border-blue-500/40 shadow-sm" data-stagger-child>
           <summary class="flex items-center justify-between cursor-pointer list-none select-none">
             <div class="pr-4">
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-sky-600 dark:group-hover:text-sky-300 leading-snug">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 leading-snug font-display">
                 {faq.question}
               </h3>
             </div>
-            <div class="w-7 h-7 rounded-full bg-slate-200/80 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700/60 flex items-center justify-center shrink-0 text-slate-700 dark:text-slate-300 group-hover:text-sky-600 dark:group-hover:text-sky-300 group-open:bg-sky-100 dark:group-open:bg-sky-950 group-open:border-sky-400 dark:group-open:border-sky-600/50">
+            <div class="w-7 h-7 rounded-full bg-slate-200/80 dark:bg-slate-800/90 border border-slate-300/80 dark:border-slate-700/60 flex items-center justify-center shrink-0 text-slate-700 dark:text-slate-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-open:bg-blue-100 dark:group-open:bg-blue-950 group-open:border-blue-400 dark:group-open:border-blue-600/50">
               <svg class="w-4 h-4 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="6 9 12 15 18 9"></polyline>
               </svg>
@@ -48,7 +48,7 @@ const faqs = [
           
           <div class="grid grid-rows-[0fr] group-open:grid-rows-[1fr]">
             <div class="overflow-hidden">
-              <div class="pt-4 mt-3 border-t border-slate-200 dark:border-slate-800/80 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pl-7">
+              <div class="pt-4 mt-3 border-t border-slate-200 dark:border-slate-800/80 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 <p>{faq.answer}</p>
               </div>
             </div>

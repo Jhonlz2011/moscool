@@ -95,12 +95,17 @@ const faqSchema = {
       })();
     </script>
 
+    <!-- Google Fonts: Inter (Display) & DM Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
     <!-- Favicon & Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/brand/logo.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8FAFC" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B1120" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFBFC" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0F1A" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -122,8 +127,11 @@ const faqSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   </head>
-  <body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 selection:bg-sky-500 selection:text-white flex flex-col font-sans ">
+  <body class="min-h-screen bg-[#FAFBFC] text-slate-900 dark:bg-[#0A0F1A] dark:text-slate-100 selection:bg-blue-600 selection:text-white flex flex-col font-sans">
     <slot />
+
+    <!-- GSAP Smooth Animations Engine -->
+    <script src="../scripts/animations.ts"></script>
 
     <!-- Theme Sync & Reactive Toggle Handler -->
     <script>

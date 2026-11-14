@@ -5,11 +5,11 @@ import WhatsAppIcon from "../ui/icons/WhatsAppIcon.astro";
 import ThemeToggle from "../ui/ThemeToggle.astro";
 ---
 
-<header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 ">
+<header class="sticky top-0 z-50 bg-white/90 dark:bg-[#0A0F1A]/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
     <!-- Brand Logo & Official Typographic SVG -->
     <a href="/" class="flex items-center gap-3 sm:gap-3.5 group select-none" aria-label="Servicio Técnico Mendoza - Inicio">
-      <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white p-1 flex items-center justify-center overflow-hidden shadow-sm shrink-0 border border-slate-200 dark:border-slate-700/60 group-hover:border-sky-500/60 ">
+      <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white p-1 flex items-center justify-center overflow-hidden shadow-sm shrink-0 border border-slate-200 dark:border-slate-700/60 group-hover:border-blue-500/60">
         <img
           src="/brand/logo.png"
           alt="Isotipo Servicio Técnico Mendoza"
@@ -93,18 +93,18 @@ import ThemeToggle from "../ui/ThemeToggle.astro";
   <!-- Mobile Collapsible Menu -->
   <div
     id="mobile-menu"
-    class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-5 py-5 space-y-3.5 shadow-2xl "
+    class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0A0F1A]/95 backdrop-blur-xl px-5 py-5 space-y-3.5 shadow-2xl"
   >
-    <a href="#servicios" data-mobile-nav-target="servicios" class="mobile-nav-link block py-2.5 text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 font-medium text-sm border-b border-slate-100 dark:border-slate-800/60">
+    <a href="#servicios" data-mobile-nav-target="servicios" class="mobile-nav-link block py-2.5 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium text-sm border-b border-slate-100 dark:border-slate-800/60 font-display">
       Servicios de Taller
     </a>
-    <a href="#confianza" data-mobile-nav-target="confianza" class="mobile-nav-link block py-2.5 text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 font-medium text-sm border-b border-slate-100 dark:border-slate-800/60">
+    <a href="#confianza" data-mobile-nav-target="confianza" class="mobile-nav-link block py-2.5 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium text-sm border-b border-slate-100 dark:border-slate-800/60 font-display">
       Por Qué Confiar en Nosotros
     </a>
-    <a href="#cobertura" data-mobile-nav-target="cobertura" class="mobile-nav-link block py-2.5 text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 font-medium text-sm border-b border-slate-100 dark:border-slate-800/60">
+    <a href="#cobertura" data-mobile-nav-target="cobertura" class="mobile-nav-link block py-2.5 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium text-sm border-b border-slate-100 dark:border-slate-800/60 font-display">
       Zonas de Cobertura
     </a>
-    <a href="#faqs" data-mobile-nav-target="faqs" class="mobile-nav-link block py-2.5 text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 font-medium text-sm">
+    <a href="#faqs" data-mobile-nav-target="faqs" class="mobile-nav-link block py-2.5 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium text-sm font-display">
       Preguntas Frecuentes
     </a>
 
@@ -228,19 +228,19 @@ import ThemeToggle from "../ui/ThemeToggle.astro";
       desktopLinks.forEach((link) => {
         const target = link.getAttribute("data-nav-target");
         if (id && target === id) {
-          link.classList.add("text-sky-600", "dark:text-sky-400");
+          link.classList.add("text-blue-600", "dark:text-blue-400");
           link.classList.remove("text-slate-600", "dark:text-slate-300");
         } else {
-          link.classList.remove("text-sky-600", "dark:text-sky-400");
+          link.classList.remove("text-blue-600", "dark:text-blue-400");
           link.classList.add("text-slate-600", "dark:text-slate-300");
         }
       });
       mobileNavLinks.forEach((link) => {
         const target = link.getAttribute("data-mobile-nav-target");
         if (id && target === id) {
-          link.classList.add("text-sky-600", "dark:text-sky-400");
+          link.classList.add("text-blue-600", "dark:text-blue-400");
         } else {
-          link.classList.remove("text-sky-600", "dark:text-sky-400");
+          link.classList.remove("text-blue-600", "dark:text-blue-400");
         }
       });
     }

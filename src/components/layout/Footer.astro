@@ -6,7 +6,7 @@ import CheckIcon from "../ui/icons/CheckIcon.astro";
 import ShieldCheckIcon from "../ui/icons/ShieldCheckIcon.astro";
 ---
 
-<footer class="bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 pt-14 pb-24 md:pb-12 text-slate-600 dark:text-slate-400 text-xs">
+<footer class="bg-white dark:bg-[#070B14] border-t border-slate-200/80 dark:border-slate-800/80 pt-14 pb-24 md:pb-12 text-slate-600 dark:text-slate-400 text-xs">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-200 dark:border-slate-800">
       
@@ -17,7 +17,7 @@ import ShieldCheckIcon from "../ui/icons/ShieldCheckIcon.astro";
             <img src="/brand/logo.png" alt="Servicio Técnico Mendoza" class="w-full h-full object-contain" width="40" height="40" />
           </div>
           <div>
-            <span class="font-bold text-base text-slate-900 dark:text-white tracking-tight">{siteConfig.name}</span>
+            <span class="font-bold text-base text-slate-900 dark:text-white tracking-tight font-display">{siteConfig.name}</span>
             <p class="text-[11px] text-slate-500">Servicio Técnico a Domicilio</p>
           </div>
         </div>
@@ -53,13 +53,13 @@ import ShieldCheckIcon from "../ui/icons/ShieldCheckIcon.astro";
 
       <!-- Col 2: Services -->
       <div>
-        <h4 class="text-xs uppercase tracking-wider text-slate-900 dark:text-white font-bold mb-4">
+        <h4 class="text-xs uppercase tracking-wider text-slate-900 dark:text-white font-bold mb-4 font-display">
           Servicios Especializados
         </h4>
         <ul class="space-y-2.5">
           {servicesData.map((s) => (
             <li>
-              <a href="#servicios" class="hover:text-slate-900 dark:hover:text-white ">
+              <a href="#servicios" class="hover:text-slate-900 dark:hover:text-white">
                 {s.title}
               </a>
             </li>
@@ -69,7 +69,7 @@ import ShieldCheckIcon from "../ui/icons/ShieldCheckIcon.astro";
 
       <!-- Col 3: Coverage -->
       <div>
-        <h4 class="text-xs uppercase tracking-wider text-slate-900 dark:text-white font-bold mb-4">
+        <h4 class="text-xs uppercase tracking-wider text-slate-900 dark:text-white font-bold mb-4 font-display">
           Zonas de Cobertura
         </h4>
         <ul class="space-y-2.5">
@@ -84,7 +84,7 @@ import ShieldCheckIcon from "../ui/icons/ShieldCheckIcon.astro";
 
       <!-- Col 4: Assurance -->
       <div>
-        <h4 class="text-xs uppercase tracking-wider text-slate-900 dark:text-white font-bold mb-4">
+        <h4 class="text-xs uppercase tracking-wider text-slate-900 dark:text-white font-bold mb-4 font-display">
           Respaldo y Garantía
         </h4>
         <div class="space-y-3">
@@ -98,8 +98,8 @@ import ShieldCheckIcon from "../ui/icons/ShieldCheckIcon.astro";
             </p>
           </div>
           <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <div class="flex items-center gap-1.5 text-sky-600 dark:text-sky-400 font-semibold mb-1">
-              <CheckIcon class="w-4 h-4 text-sky-600 dark:text-sky-400" />
+            <div class="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 font-semibold mb-1">
+              <CheckIcon class="w-4 h-4 text-blue-600 dark:text-blue-400" />
               <span>Presupuesto Formal</span>
             </div>
             <p class="text-slate-600 dark:text-slate-400 text-[11px] leading-relaxed">

@@ -16,12 +16,12 @@ const brands = [
 const doubleBrands = [...brands, ...brands];
 ---
 
-<section class="py-10 sm:py-12 bg-white dark:bg-slate-950 border-y border-slate-200 dark:border-slate-800 overflow-hidden relative select-none">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 sm:mb-8 text-center">
-    <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 block mb-1.5">
+<section class="py-12 sm:py-14 bg-white dark:bg-[#0A0F1A] border-y border-slate-200 dark:border-slate-800/80 overflow-hidden relative select-none">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-7 sm:mb-9 text-center" data-reveal>
+    <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 block mb-1.5 font-display">
       Mantenimiento y Reparación Multimarca
     </span>
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight font-display">
       Trabajamos con las Mejores Marcas
     </h2>
     <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-xl mx-auto">
@@ -33,7 +33,7 @@ const doubleBrands = [...brands, ...brands];
   <div class="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
     <div class="flex items-center gap-6 sm:gap-8 w-max animate-ticker hover:[animation-play-state:paused] py-2">
       {doubleBrands.map((brand) => (
-        <div class="flex items-center justify-center px-6 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shrink-0 shadow-sm h-14 min-w-[130px]">
+        <div class="flex items-center justify-center px-6 py-3 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 shrink-0 shadow-sm h-14 min-w-[130px] hover:border-blue-500/40">
           <img
             src={brand.logo}
             alt={`Servicio técnico y repuestos para ${brand.name}`}
