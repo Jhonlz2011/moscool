@@ -1,40 +1,105 @@
 ---
-import { servicesData, type ServiceItem } from "../../data/services";
+import fs from "node:fs";
+import path from "node:path";
+import { servicesData } from "../../data/services";
+import { buildWhatsappUrl } from "../../data/siteConfig";
 
-const groups: { title: string; items: ServiceItem[] }[] = [
-  { title: "Línea blanca", items: servicesData.filter((s) => s.line === "linea-blanca") },
-  { title: "Climatización", items: servicesData.filter((s) => s.line === "climatizacion") },
-];
+const resolveServiceImage = (id: string, defaultImage: string) => {
+  for (const ext of ["jpg", "webp", "png"]) {
+    const candidate = `/assets/images/services/${id}.${ext}`;
+    if (fs.existsSync(path.join(process.cwd(), "public", candidate))) {
+      return candidate;
+    }
+  }
+  return defaultImage;
+};
+
+const items = servicesData.map((s) => ({
+  ...s,
+  resolvedImage: resolveServiceImage(s.id, s.image),
+  href: buildWhatsappUrl(s.whatsappMessage),
+}));
 ---
 
-<section id="servicios" aria-labelledby="servicios-title" class="section">
+<section id="servicios" aria-labelledby="servicios-title" class="section-pad">
   <div class="wrap">
-    <div class="border-t border-steel pt-8 grid gap-y-12 lg:grid-cols-12 lg:gap-x-8">
-      <h2 id="servicios-title" class="type-display text-[clamp(2rem,3.5vw,3rem)] lg:col-span-4">
-        Lo que reparamos
-      </h2>
-
-      <div class="lg:col-span-8 grid gap-y-16 md:grid-cols-2 md:gap-x-12">
-        {groups.map((group) => (
-          <div>
-            <h3 class="text-[1.375rem] font-semibold leading-tight">{group.title}</h3>
-            {group.items.map((service) => (
-              <article class="mt-8 pt-6 border-t border-steel">
-                <h4 class="font-semibold leading-snug">{service.title}</h4>
-                <p class="mt-3 text-ink-soft">{service.description}</p>
-                <ul class="mt-5 space-y-2 text-[0.9375rem] leading-snug" aria-label={`Trabajos frecuentes: ${service.category}`}>
-                  {service.included.map((item) => (
-                    <li class="flex gap-3">
-                      <span aria-hidden="true" class="mt-[0.5em] w-1 h-1 shrink-0 bg-ink-soft"></span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        ))}
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10" data-reveal>
+      <div>
+        <h2 id="servicios-title" class="type-display text-[clamp(2.1rem,3.8vw,3.1rem)] text-[var(--text-primary)]">
+          Lo que reparamos
+        </h2>
+        <p class="mt-2 text-[var(--text-muted)]">
+          Soluciones rápidas en tu domicilio para las cuatro líneas del hogar.
+        </p>
       </div>
+    </div>
+
+    <!-- Asymmetric 7+5 / 5+7 Bento Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      {items.map((service, idx) => (
+        <article
+          class={`surface-card overflow-hidden flex flex-col justify-between group ${service.spanClass}`}
+          data-reveal
+          style={`--reveal-delay: ${idx * 70}ms`}
+        >
+          <div>
+            <!-- Visual Frame -->
+            <div class="relative h-52 sm:h-60 w-full overflow-hidden bg-[#061326] border-b border-[var(--border-subtle)]">
+              <img
+                src={service.resolvedImage}
+                alt={service.imageAlt}
+                width="640"
+                height="360"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+              <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md bg-[#041226]/85 text-[#34E6F6] border border-[#34E6F6]/30 text-xs font-semibold">
+                {service.category}
+              </span>
+            </div>
+
+            <!-- Concise Copy -->
+            <div class="p-6 sm:p-7">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="type-display text-2xl sm:text-[1.65rem] text-[var(--text-primary)]">
+                  {service.title}
+                </h3>
+                <span class="text-xs font-medium text-[var(--text-muted)]">
+                  {service.subtitle}
+                </span>
+              </div>
+
+              <p class="mt-2.5 text-[0.96875rem] text-[var(--text-muted)]">
+                {service.description}
+              </p>
+
+              <!-- 3 Scannable Tags -->
+              <ul class="mt-4 flex flex-wrap gap-2" aria-label={`Especialidades en ${service.title}`}>
+                {service.tags.map((tag) => (
+                  <li class="px-2.5 py-1 rounded-md bg-[var(--bg-subtle)] text-[var(--text-primary)] text-xs font-medium">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Quiet Direct Appliance Action (no green-button clutter) -->
+          <div class="px-6 sm:px-7 pb-6 pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between">
+            <a
+              href={service.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-active)] group/link"
+            >
+              <span>Consultar por este equipo</span>
+              <span aria-hidden="true" class="transition-transform duration-150 group-hover/link:translate-x-1">→</span>
+            </a>
+            <span class="text-xs text-[var(--text-muted)]">Garantía escrita</span>
+          </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>

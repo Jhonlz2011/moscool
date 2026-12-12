@@ -4,67 +4,60 @@ import path from "node:path";
 import { whatsappHref, whatsappLabel } from "../../data/siteConfig";
 import WhatsAppIcon from "../ui/icons/WhatsAppIcon.astro";
 
-const headline = "Servicio técnico a domicilio para tu aire acondicionado y tu línea blanca";
+const resolvePhoto = (preferredOwnerPath: string, fallbackPath: string) => {
+  const full = path.join(process.cwd(), "public", preferredOwnerPath);
+  return fs.existsSync(full) ? preferredOwnerPath : fallbackPath;
+};
 
-// Real photos appear automatically once the files exist in /public.
-const photoExists = (publicPath: string) =>
-  fs.existsSync(path.join(process.cwd(), "public", publicPath));
-
-const lines = [
+const cards = [
   {
-    label: "Línea blanca",
-    items: "Refrigeradoras · Lavadoras · Secadoras · Cocinas y hornos",
-    photo: "/assets/images/equipo/hero-linea-blanca.jpg",
-    alt: "Técnico de Servicio Técnico Mendoza reparando un equipo de línea blanca a domicilio",
-    position: "lg:col-start-4 lg:col-span-3",
-    labelTone: "text-steel-light lg:text-navy",
-    itemsTone: "text-steel lg:text-ink-soft",
+    title: "Climatización",
+    specs: "Split · Inverter · Ventana",
+    src: resolvePhoto(
+      "/assets/images/equipo/hero-climatizacion.jpg",
+      "/assets/images/hero/climatizacion-hero.jpg",
+    ),
+    alt: "Técnico revisando presiones de un aire acondicionado Split Inverter a domicilio",
+    accentClass: "text-[#34E6F6]",
+    offsetClass: "lg:-translate-y-2",
   },
   {
-    label: "Climatización",
-    items: "Split · Inverter · Ventana",
-    photo: "/assets/images/equipo/hero-climatizacion.jpg",
-    alt: "Técnico de Servicio Técnico Mendoza dando mantenimiento a un aire acondicionado split",
-    position: "lg:col-start-8 lg:col-span-3",
-    labelTone: "text-ice",
-    itemsTone: "text-steel",
+    title: "Línea blanca",
+    specs: "Neveras · Lavadoras · Cocinas",
+    src: resolvePhoto(
+      "/assets/images/equipo/hero-linea-blanca.jpg",
+      "/assets/images/hero/linea-blanca-hero.jpg",
+    ),
+    alt: "Técnico realizando diagnóstico electrónico en refrigeradora moderna a domicilio",
+    accentClass: "text-white",
+    offsetClass: "lg:translate-y-4",
   },
-].map((line) => ({ ...line, hasPhoto: photoExists(line.photo) }));
+];
 
-const headlineClass =
-  "type-display text-balance text-[clamp(2.75rem,6vw,5.25rem)]";
+const pillars = ["Diagnóstico contigo", "Presupuesto previo", "Garantía escrita"];
 ---
 
-<section
-  id="inicio"
-  aria-labelledby="hero-title"
-  class="relative bg-steel-light lg:bg-[linear-gradient(to_right,var(--color-steel-light)_50%,var(--color-navy)_50%)]"
->
-  <!-- The seam: same split as the logo -->
-  <span
-    aria-hidden="true"
-    class="seam-y hidden lg:block absolute inset-y-0 left-[calc(50%-1px)] w-[2px] bg-ice"
-  ></span>
-
-  <div class="wrap relative pt-12 lg:pt-20">
-    <!-- One heading; on desktop a clipped white copy covers the right half -->
-    <div class="relative">
-      <h1 id="hero-title" class={`${headlineClass} text-navy`}>{headline}</h1>
-      <p
-        aria-hidden="true"
-        class={`${headlineClass} text-white absolute inset-0 hidden lg:block [clip-path:inset(0_0_0_50%)] select-none pointer-events-none`}
-      >
-        {headline}
-      </p>
-    </div>
-
-    <div class="mt-10 lg:mt-16 grid gap-y-10 lg:grid-cols-12 lg:gap-x-8 lg:pb-24">
-      <!-- Intro + primary action -->
-      <div class="lg:col-span-3 lg:self-end pb-2">
-        <p class="text-ink-soft max-w-[40ch]">
-          Guayaquil, Samborondón y Durán. Revisamos el equipo contigo, te damos el presupuesto antes de empezar y la garantía por escrito.
+<section id="inicio" aria-labelledby="hero-title" class="relative pt-8 pb-14 lg:pt-14 lg:pb-22 overflow-hidden">
+  <div class="wrap">
+    <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-10 lg:items-center">
+      <!-- Left column: punchy message + immediate CTA -->
+      <div class="lg:col-span-5">
+        <p class="text-sm font-semibold text-[var(--accent-active)]">
+          Guayaquil · Samborondón · Durán
         </p>
-        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+
+        <h1
+          id="hero-title"
+          class="mt-3 type-display text-[clamp(2.65rem,5.2vw,4.35rem)] text-[var(--text-primary)]"
+        >
+          Reparación a domicilio de aires y línea blanca
+        </h1>
+
+        <p class="mt-5 text-[1.0625rem] text-[var(--text-muted)] max-w-[42ch]">
+          Revisamos tu equipo frente a ti, con presupuesto claro antes de empezar y garantía por escrito.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-4">
           <a
             href={whatsappHref}
             target="_blank"
@@ -75,37 +68,64 @@ const headlineClass =
             <WhatsAppIcon class="w-5 h-5 fill-current" />
             <span>{whatsappLabel}</span>
           </a>
-          <a href="#servicios" class="link-quiet">Ver servicios</a>
+
+          <a
+            href="#servicios"
+            class="inline-flex items-center gap-1.5 min-h-12 px-4 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[0.9375rem] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-active)] transition-colors duration-150"
+          >
+            <span>Ver equipos</span>
+            <span aria-hidden="true">↓</span>
+          </a>
         </div>
+
+        <!-- Concise 3-point assurance strip -->
+        <ul class="mt-8 pt-6 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-[var(--text-muted)]">
+          {pillars.map((item) => (
+            <li class="inline-flex items-center gap-2">
+              <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-[var(--seam-color)]"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <!-- The two trades. Mobile: navy band below a horizontal seam. Desktop: joins the grid. -->
-      <div
-        class="relative -mx-5 md:-mx-8 px-5 md:px-8 pt-10 pb-12 bg-navy grid grid-cols-2 gap-x-5 gap-y-8 lg:contents"
-      >
-        <span aria-hidden="true" class="seam-x absolute top-0 inset-x-0 h-[2px] bg-ice lg:hidden"></span>
+      <!-- Right column: Photographic Diptych split by the Ice-Cyan Seam -->
+      <div class="lg:col-span-7 relative">
+        <!-- Center signature cyan seam -->
+        <span
+          aria-hidden="true"
+          class="seam-y absolute top-2 bottom-2 left-1/2 -translate-x-1/2 w-[2px] bg-[#34E6F6] z-20 pointer-events-none"
+        ></span>
 
-        {lines.map((line) => (
-          <div class={`${line.position} lg:self-end`}>
-            {line.hasPhoto && (
+        <div class="grid grid-cols-2 gap-3 sm:gap-5 items-center">
+          {cards.map((card) => (
+            <figure
+              class={`group relative aspect-[4/5] overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#061326] ${card.offsetClass}`}
+            >
               <img
-                src={line.photo}
-                alt={line.alt}
+                src={card.src}
+                alt={card.alt}
                 width="800"
                 height="1000"
                 loading="eager"
                 decoding="async"
-                class="block w-full aspect-[4/5] object-cover rounded-[4px] mb-4"
+                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               />
-            )}
-            <p
-              class={`font-semibold uppercase ${line.hasPhoto ? "text-sm tracking-[0.08em]" : "text-[1.375rem] tracking-[0.04em]"} ${line.labelTone}`}
-            >
-              {line.label}
-            </p>
-            <p class={`mt-1 text-[0.9375rem] leading-snug ${line.itemsTone}`}>{line.items}</p>
-          </div>
-        ))}
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 bg-gradient-to-t from-[#030B17]/92 via-[#030B17]/25 to-transparent"
+              ></div>
+              <figcaption class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                <p class={`type-display text-xl sm:text-2xl ${card.accentClass}`}>
+                  {card.title}
+                </p>
+                <p class="mt-1 text-xs sm:text-sm text-[#D5E1EE]">
+                  {card.specs}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </div>
   </div>

@@ -1,22 +1,56 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
- * Servicio Técnico Mendoza: minimal design system.
- * Colors are sampled from the brand logo (silver half / ice half).
+ * Servicio Técnico Mendoza — Dual-Theme Visual System ("Taller & Frío")
+ * Sampled directly from the official brand emblems (logo.png & logo-app.jpg).
  */
 @theme {
-  --color-paper: #F4F6F8;
-  --color-steel-light: #E6EAEE;
-  --color-steel: #B3BEC8;
   --color-navy: #041F44;
   --color-navy-deep: #011232;
-  --color-ink-soft: #4A5B70;
+  --color-obsidian: #050D1A;
+  --color-surface-dark: #0B192E;
+  --color-steel-light: #E6ECF2;
+  --color-steel: #B3BEC8;
   --color-ice: #34E6F6;
-  --color-link: #0A6CB8;
+  --color-brand-blue: #0A6CB8;
   --color-whatsapp: #047857;
   --color-whatsapp-hover: #065F46;
+  --color-whatsapp-dark: #059669;
+  --color-whatsapp-dark-hover: #10B981;
 
   --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --bg-page: #F4F7FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #E8EEF4;
+  --bg-band: #041F44;
+  --text-primary: #041F44;
+  --text-muted: #47586E;
+  --border-subtle: #D5DEE7;
+  --border-strong: #B3BEC8;
+  --accent-active: #0A6CB8;
+  --seam-color: #15B8D4;
+  --cta-bg: #047857;
+  --cta-bg-hover: #065F46;
+}
+
+html.dark {
+  --bg-page: #050D1A;
+  --bg-surface: #0B192E;
+  --bg-subtle: #0F223D;
+  --bg-band: #081529;
+  --text-primary: #F1F5F9;
+  --text-muted: #9FB0C4;
+  --border-subtle: #1A2F4B;
+  --border-strong: #274469;
+  --accent-active: #34E6F6;
+  --seam-color: #34E6F6;
+  --cta-bg: #059669;
+  --cta-bg-hover: #10B981;
 }
 
 @layer base {
@@ -27,18 +61,22 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
-    background-color: var(--color-paper);
-    color: var(--color-navy);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.55;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3 {
+  h1, h2, h3, h4 {
     text-wrap: balance;
   }
 
@@ -47,35 +85,33 @@
   }
 
   ::selection {
-    background-color: var(--color-navy);
+    background-color: #0A6CB8;
     color: #FFFFFF;
   }
 
+  html.dark ::selection {
+    background-color: #34E6F6;
+    color: #041F44;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-link);
+    outline: 2px solid var(--accent-active);
     outline-offset: 3px;
-  }
-
-  :is(.bg-navy, .bg-navy-deep) :focus-visible {
-    outline-color: var(--color-ice);
-  }
-
-  a, button, summary {
-    transition: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out, opacity 150ms ease-out;
   }
 }
 
 @layer components {
-  /* Condensed display type: Archivo width axis */
+  /* Condensed display typography (Archivo variable width 75) */
   .type-display {
     font-family: var(--font-sans);
     font-weight: 800;
     font-stretch: 75%;
     font-variation-settings: "wdth" 75;
-    line-height: 0.95;
-    letter-spacing: -0.01em;
+    line-height: 0.96;
+    letter-spacing: -0.015em;
   }
 
+  /* Expanded tabular numbers (Archivo variable width 125) */
   .type-expanded {
     font-weight: 700;
     font-stretch: 125%;
@@ -83,10 +119,9 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Swiss 12-column container */
   .wrap {
     width: 100%;
-    max-width: 75rem;
+    max-width: 78rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
@@ -97,51 +132,56 @@
     }
   }
 
-  .section {
-    padding-block: 6rem;
+  .section-pad {
+    padding-block: 4.5rem;
   }
 
   @media (min-width: 1024px) {
-    .section {
-      padding-block: 9rem;
+    .section-pad {
+      padding-block: 6.5rem;
     }
   }
 
-  /* Primary action: WhatsApp only */
+  /* Primary WhatsApp CTA */
   .btn-whatsapp {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.625rem;
     min-height: 3rem;
-    padding: 0.75rem 1.25rem;
-    border-radius: 6px;
-    background-color: var(--color-whatsapp);
+    padding: 0.75rem 1.375rem;
+    border-radius: 0.625rem;
+    background-color: var(--cta-bg);
     color: #FFFFFF;
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 0.9375rem;
     line-height: 1.2;
     text-decoration: none;
+    cursor: pointer;
+    transition: background-color 160ms ease-out, transform 160ms ease-out;
   }
 
   .btn-whatsapp:hover {
-    background-color: var(--color-whatsapp-hover);
+    background-color: var(--cta-bg-hover);
   }
 
-  .link-quiet {
-    color: var(--color-link);
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
+  .btn-whatsapp:active {
+    transform: translateY(1px);
   }
 
-  .link-quiet:hover {
-    text-decoration-thickness: 2px;
+  .surface-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 1rem;
+    transition: border-color 200ms ease-out, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .surface-card:hover {
+    border-color: var(--accent-active);
   }
 }
 
-/* The seam: drawn once on load */
+/* Signature cyan seam entrance */
 @keyframes seam-draw {
   from {
     transform: scaleY(0);
@@ -151,28 +191,57 @@
   }
 }
 
-@keyframes seam-draw-x {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 .seam-y {
   transform-origin: top;
-  animation: seam-draw 600ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation: seam-draw 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.seam-x {
-  transform-origin: left;
-  animation: seam-draw-x 600ms cubic-bezier(0.23, 1, 0.32, 1) both;
+/* Infinite 60fps brand marquee */
+@keyframes brand-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-brand-marquee {
+  animation: brand-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.animate-brand-marquee:hover,
+.animate-brand-marquee:focus-within {
+  animation-play-state: paused;
+}
+
+/* Progressive scroll reveal — visible by default without JS */
+@media (prefers-reduced-motion: no-preference) {
+  html.js-ready [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  }
+
+  html.js-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .animate-brand-marquee {
+    animation: none !important;
+    flex-wrap: wrap;
+    width: 100% !important;
+    justify-content: center;
   }
 
   *, ::before, ::after {

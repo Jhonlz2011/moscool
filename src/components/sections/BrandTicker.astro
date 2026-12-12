@@ -14,38 +14,47 @@ const brands = [
 ];
 ---
 
-<section aria-labelledby="marcas-title" class="py-16 lg:py-24">
-  <div class="wrap">
-    <div class="border-t border-steel pt-8 grid gap-y-10 lg:grid-cols-12 lg:gap-x-8">
-      <h2 id="marcas-title" class="text-[1.375rem] font-semibold leading-tight lg:col-span-4">
-        Trabajamos con las mejores marcas
-      </h2>
-      <ul class="lg:col-span-8 grid grid-cols-3 sm:grid-cols-4 gap-x-8 gap-y-10 items-center">
-        {brands.map((brand) => (
-          <li class="flex items-center">
-            <img
-              src={brand.logo}
-              alt={brand.name}
-              loading="lazy"
-              decoding="async"
-              class="brand-logo h-7 w-auto max-w-[110px] object-contain"
-            />
-          </li>
-        ))}
-      </ul>
+<section
+  aria-labelledby="marcas-title"
+  class="py-9 lg:py-11 border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden select-none"
+>
+  <div class="wrap mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <h2 id="marcas-title" class="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+      Trabajamos con las mejores marcas
+    </h2>
+    <p class="text-sm text-[var(--text-muted)]">
+      Repuestos de calidad para equipos residenciales
+    </p>
+  </div>
+
+  <!-- Infinite moving marquee with edge fade masks -->
+  <div class="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]">
+    <div class="flex items-center gap-4 sm:gap-6 w-max animate-brand-marquee py-1">
+      {brands.map((brand) => (
+        <div class="flex items-center justify-center px-6 h-14 min-w-[138px] rounded-xl bg-[#F8FAFC] dark:bg-[#E8EEF5] border border-[#D5DEE7] dark:border-[#2A4365] shrink-0">
+          <img
+            src={brand.logo}
+            alt={brand.name}
+            loading="lazy"
+            decoding="async"
+            class="max-h-7 max-w-[104px] w-auto object-contain"
+          />
+        </div>
+      ))}
+      {brands.map((brand) => (
+        <div
+          aria-hidden="true"
+          class="flex items-center justify-center px-6 h-14 min-w-[138px] rounded-xl bg-[#F8FAFC] dark:bg-[#E8EEF5] border border-[#D5DEE7] dark:border-[#2A4365] shrink-0"
+        >
+          <img
+            src={brand.logo}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            class="max-h-7 max-w-[104px] w-auto object-contain"
+          />
+        </div>
+      ))}
     </div>
   </div>
 </section>
-
-<style>
-  .brand-logo {
-    filter: grayscale(1);
-    opacity: 0.6;
-    transition: filter 150ms ease-out, opacity 150ms ease-out;
-  }
-
-  .brand-logo:hover {
-    filter: none;
-    opacity: 1;
-  }
-</style>

@@ -6,18 +6,18 @@ export interface FAQItem {
 // Single source of truth: rendered in FAQSection and published as FAQPage JSON-LD.
 export const faqsData: FAQItem[] = [
   {
-    question: "¿Cuánto cuesta la revisión técnica a domicilio?",
+    question: "¿Cuánto cuesta la visita de revisión?",
     answer:
-      "La visita técnica de diagnóstico en Guayaquil, Samborondón o Durán tiene un valor accesible de inspección. Si apruebas el presupuesto y se realiza el trabajo, dicho valor se abona o descuenta del costo total del servicio.",
+      "Tiene un valor accesible de diagnóstico en Guayaquil, Samborondón o Durán. Si apruebas la reparación, ese valor se abona al total del trabajo.",
   },
   {
-    question: "¿Cómo solicito una visita técnica a mi domicilio?",
+    question: "¿Cómo agendo una visita a domicilio?",
     answer:
-      "Escríbenos por WhatsApp indicando tu sector y la falla que presenta tu equipo. Te responderemos a la brevedad para coordinar la visita técnica.",
+      "Escríbenos por WhatsApp indicando tu sector y la falla del equipo para coordinar el horario de atención.",
   },
   {
     question: "¿Cómo funciona la garantía por escrito?",
     answer:
-      "Al finalizar el trabajo te entregamos un comprobante donde se detallan las labores realizadas y la garantía del servicio. Si durante el periodo de garantía el componente reparado presenta alguna novedad, acudimos a tu domicilio a resolverlo sin costo adicional.",
+      "Al terminar te entregamos un comprobante con el detalle del trabajo. Si el componente reparado presenta novedades dentro de la garantía, volvemos sin costo adicional.",
   },
 ];

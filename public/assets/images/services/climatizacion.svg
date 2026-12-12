@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#061326"/>
+      <stop offset="1" stop-color="#0B2242"/>
+    </linearGradient>
+    <linearGradient id="chassis" x1="120" y1="68" x2="520" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E6EDF4"/>
+      <stop offset="1" stop-color="#BAC7D5"/>
+    </linearGradient>
+    <linearGradient id="airflow" x1="320" y1="215" x2="320" y2="325" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34E6F6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#34E6F6" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" stroke="#1A3558" stroke-width="0.75" stroke-opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#grid)"/>
+
+  <!-- Technical registration marks -->
+  <path d="M28 28h18M28 28v18M612 28h-18M612 28v18M28 332h18M28 332v-18M612 332h-18M612 332v-18" stroke="#34E6F6" stroke-opacity="0.45" stroke-width="1.25"/>
+
+  <!-- Laminar cool airflow wash -->
+  <path d="M156 212h328l42 108H114l42-108Z" fill="url(#airflow)"/>
+  <path d="M205 226c-8 28-20 56-34 82M262 226c-4 28-10 56-18 82M320 226v82M378 226c4 28 10 56 18 82M435 226c8 28 20 56 34 82" stroke="#34E6F6" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 6" stroke-opacity="0.8"/>
+
+  <!-- Split AC outer body -->
+  <rect x="116" y="68" width="408" height="142" rx="18" fill="url(#chassis)" stroke="#F8FAFC" stroke-width="1.5"/>
+  <!-- Cutaway internal cavity -->
+  <rect x="142" y="86" width="302" height="84" rx="8" fill="#07172E" stroke="#284A75" stroke-width="1.5"/>
+
+  <!-- Evaporator fin matrix & copper refrigerant loops -->
+  <g stroke="#3E618B" stroke-width="1">
+    <line x1="158" y1="94" x2="158" y2="136"/><line x1="170" y1="94" x2="170" y2="136"/>
+    <line x1="182" y1="94" x2="182" y2="136"/><line x1="194" y1="94" x2="194" y2="136"/>
+    <line x1="206" y1="94" x2="206" y2="136"/><line x1="218" y1="94" x2="218" y2="136"/>
+    <line x1="230" y1="94" x2="230" y2="136"/><line x1="242" y1="94" x2="242" y2="136"/>
+    <line x1="254" y1="94" x2="254" y2="136"/><line x1="266" y1="94" x2="266" y2="136"/>
+    <line x1="278" y1="94" x2="278" y2="136"/><line x1="290" y1="94" x2="290" y2="136"/>
+    <line x1="302" y1="94" x2="302" y2="136"/><line x1="314" y1="94" x2="314" y2="136"/>
+    <line x1="326" y1="94" x2="326" y2="136"/><line x1="338" y1="94" x2="338" y2="136"/>
+    <line x1="350" y1="94" x2="350" y2="136"/><line x1="362" y1="94" x2="362" y2="136"/>
+    <line x1="374" y1="94" x2="374" y2="136"/><line x1="386" y1="94" x2="386" y2="136"/>
+    <line x1="398" y1="94" x2="398" y2="136"/><line x1="410" y1="94" x2="410" y2="136"/>
+    <line x1="422" y1="94" x2="422" y2="136"/>
+  </g>
+  <path d="M154 102h274c6 0 6 12 0 12H154c-6 0-6 12 0 12h274" stroke="#34E6F6" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Cross-flow blower turbine -->
+  <rect x="154" y="145" width="276" height="16" rx="8" fill="#0E2749" stroke="#6488B4" stroke-width="1.2"/>
+  <g stroke="#9CC2E8" stroke-width="1.2">
+    <line x1="172" y1="146" x2="180" y2="160"/><line x1="196" y1="146" x2="204" y2="160"/>
+    <line x1="220" y1="146" x2="228" y2="160"/><line x1="244" y1="146" x2="252" y2="160"/>
+    <line x1="268" y1="146" x2="276" y2="160"/><line x1="292" y1="146" x2="300" y2="160"/>
+    <line x1="316" y1="146" x2="324" y2="160"/><line x1="340" y1="146" x2="348" y2="160"/>
+    <line x1="364" y1="146" x2="372" y2="160"/><line x1="388" y1="146" x2="396" y2="160"/>
+    <line x1="412" y1="146" x2="420" y2="160"/>
+  </g>
+
+  <!-- Right Inverter control board module -->
+  <rect x="456" y="86" width="50" height="84" rx="6" fill="#091B34" stroke="#2D5280" stroke-width="1.5"/>
+  <rect x="466" y="98" width="30" height="22" rx="3" fill="#102C52" stroke="#34E6F6" stroke-width="1.2"/>
+  <circle cx="474" cy="136" r="4" fill="#34E6F6"/>
+  <circle cx="488" cy="136" r="4" fill="#6488B4"/>
+  <path d="M466 152h30" stroke="#34E6F6" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Motorized air deflector louver -->
+  <path d="M136 190h368" stroke="#6E8299" stroke-width="2"/>
+  <path d="M148 202h344" stroke="#041F44" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Copper refrigerant & drain lines exiting right -->
+  <path d="M524 146h42c12 0 20 8 20 20v76" stroke="#D99B66" stroke-width="3" stroke-linecap="round"/>
+  <path d="M524 156h34c10 0 16 6 16 16v70" stroke="#34E6F6" stroke-width="2" stroke-linecap="round"/>
+</svg>

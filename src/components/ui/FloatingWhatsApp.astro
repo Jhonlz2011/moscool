@@ -8,14 +8,13 @@ import WhatsAppIcon from "./icons/WhatsAppIcon.astro";
   href={whatsappHref}
   target="_blank"
   rel="noopener noreferrer"
-  class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-[6px] bg-whatsapp hover:bg-whatsapp-hover text-white border border-white/25 flex items-center justify-center cursor-pointer"
+  class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-2xl bg-[var(--cta-bg)] hover:bg-[var(--cta-bg-hover)] text-white border border-white/25 flex items-center justify-center shadow-lg shadow-black/20 cursor-pointer transition-all duration-200"
   aria-label={`${whatsappLabel} (${siteConfig.phoneFormatted})`}
 >
   <WhatsAppIcon class="w-7 h-7 fill-current" />
 </a>
 
 <script>
-  // Hide the floating button while an inline WhatsApp button is on screen.
   const fab = document.getElementById("floating-whatsapp");
   const inlineButtons = document.querySelectorAll<HTMLElement>("[data-wa-inline]");
 

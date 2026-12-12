@@ -2,34 +2,56 @@
 import { coverageZones } from "../../data/coverage";
 ---
 
-<section id="cobertura" aria-labelledby="cobertura-title" class="section">
+<section id="cobertura" aria-labelledby="cobertura-title" class="section-pad">
   <div class="wrap">
-    <div class="border-t border-steel pt-8 grid gap-y-12 lg:grid-cols-12 lg:gap-x-8">
-      <h2 id="cobertura-title" class="type-display text-[clamp(2rem,3.5vw,3rem)] lg:col-span-4">
+    <div class="mb-10" data-reveal>
+      <h2 id="cobertura-title" class="type-display text-[clamp(2.1rem,3.8vw,3.1rem)] text-[var(--text-primary)]">
         Dónde atendemos
       </h2>
+      <p class="mt-2 text-[var(--text-muted)]">
+        Cobertura directa a domicilio en los tres cantones principales.
+      </p>
+    </div>
 
-      <ul class="lg:col-span-8">
-        {coverageZones.map((zone, index) => (
-          <li
-            class={`grid grid-cols-[1fr_5.5rem] md:grid-cols-[11rem_1fr_10rem] gap-x-5 md:gap-x-8 gap-y-2 py-8 ${index === 0 ? "pt-0" : "border-t border-steel"}`}
-          >
-            <h3 class="type-display text-[2rem] col-start-1 row-start-1">{zone.name}</h3>
-            <p class="text-ink-soft text-[0.9375rem] col-start-1 row-start-2 md:col-start-2 md:row-start-1 md:self-center">
-              {zone.sectors.join(" · ")}
-            </p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {coverageZones.map((zone, index) => (
+        <article
+          class="surface-card overflow-hidden flex flex-col group"
+          data-reveal
+          style={`--reveal-delay: ${index * 80}ms`}
+        >
+          <!-- Large Canton Photo -->
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#061326]">
             <img
               src={zone.image}
-              alt={`${zone.name}: ${zone.tagline}`}
-              width="320"
-              height="240"
+              alt={`Servicio técnico a domicilio en ${zone.name}`}
+              width="600"
+              height="450"
               loading="lazy"
               decoding="async"
-              class="col-start-2 row-start-1 row-span-2 md:col-start-3 md:row-span-1 w-full aspect-[4/3] object-cover rounded-[4px]"
+              class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
             />
-          </li>
-        ))}
-      </ul>
+            <div
+              aria-hidden="true"
+              class="absolute inset-0 bg-gradient-to-t from-[#030B17]/90 via-[#030B17]/30 to-transparent"
+            ></div>
+            <div class="absolute inset-x-0 bottom-0 p-5">
+              <h3 class="type-display text-3xl text-white">{zone.name}</h3>
+              <p class="mt-1 text-xs text-[#D5E1EE]">{zone.tagline}</p>
+            </div>
+          </div>
+
+          <!-- Compact Sectors List -->
+          <ul class="p-5 sm:p-6 space-y-2 text-sm text-[var(--text-muted)]">
+            {zone.sectors.map((sector) => (
+              <li class="flex items-start gap-2.5">
+                <span aria-hidden="true" class="mt-[0.5em] w-1.5 h-1.5 rounded-full bg-[var(--seam-color)] shrink-0"></span>
+                <span>{sector}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
     </div>
   </div>
 </section>

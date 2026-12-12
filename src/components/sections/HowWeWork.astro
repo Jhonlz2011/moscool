@@ -1,39 +1,71 @@
 ---
 const steps = [
   {
-    title: "Nos escribes",
-    text: "Escríbenos por WhatsApp con tu sector y la falla de tu equipo.",
+    title: "Escríbenos",
+    text: "Envíanos tu sector y qué falla presenta el equipo.",
   },
   {
     title: "Revisamos contigo",
-    text: "Revisamos el equipo en tu casa, contigo presente.",
+    text: "Evaluamos la falla en tu casa, frente a ti.",
   },
   {
-    title: "Presupuesto primero",
-    text: "Te damos el presupuesto antes de empezar, sin cobros sorpresa.",
+    title: "Presupuesto previo",
+    text: "Conoces el valor exacto antes de iniciar la reparación.",
   },
   {
-    title: "Reparación y garantía",
-    text: "Reparamos, dejamos todo limpio y te entregamos la garantía por escrito.",
+    title: "Garantía escrita",
+    text: "Dejamos limpio y te entregamos tu comprobante.",
   },
 ];
 ---
 
-<section id="como-trabajamos" aria-labelledby="como-title" class="section">
-  <div class="wrap">
-    <div class="border-t border-steel pt-8 grid gap-y-12 lg:grid-cols-12 lg:gap-x-8">
-      <h2 id="como-title" class="type-display text-[clamp(2rem,3.5vw,3rem)] lg:col-span-4">
-        Cómo trabajamos
-      </h2>
+<section
+  id="como-trabajamos"
+  aria-labelledby="como-title"
+  class="relative bg-[var(--bg-band)] text-white overflow-hidden"
+>
+  <!-- Top cyan seam -->
+  <span aria-hidden="true" class="block h-[2px] w-full bg-[#34E6F6]"></span>
 
-      <ol class="lg:col-span-8 grid gap-y-10 sm:grid-cols-2 sm:gap-x-12 xl:grid-cols-4 xl:gap-x-8">
+  <div class="wrap section-pad">
+    <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-12 lg:items-center">
+      <!-- Left: Real In-Home Diagnostic Photo + Heading -->
+      <div class="lg:col-span-5" data-reveal>
+        <h2 id="como-title" class="type-display text-[clamp(2.1rem,3.8vw,3.1rem)] text-white">
+          Cómo trabajamos
+        </h2>
+        <p class="mt-2 text-[#B3BEC8]">
+          Atención directa, sin letras pequeñas ni cobros sorpresa.
+        </p>
+
+        <figure class="mt-6 overflow-hidden rounded-2xl border border-white/15 bg-[#040D1A]">
+          <img
+            src="/assets/images/process/diagnostico-en-casa.jpg"
+            alt="Técnico realizando medición de temperatura y diagnóstico frente al cliente"
+            width="1200"
+            height="675"
+            loading="lazy"
+            decoding="async"
+            class="w-full aspect-[16/9] object-cover"
+          />
+        </figure>
+      </div>
+
+      <!-- Right: 4 Crisp Numbered Steps -->
+      <ol class="lg:col-span-7 grid gap-6 sm:grid-cols-2">
         {steps.map((step, index) => (
-          <li>
-            <span aria-hidden="true" class="type-expanded block text-[2rem] leading-none text-steel">
+          <li
+            class="p-6 rounded-2xl bg-white/[0.04] border border-white/12 flex flex-col justify-between"
+            data-reveal
+            style={`--reveal-delay: ${index * 70}ms`}
+          >
+            <span aria-hidden="true" class="type-expanded text-2xl leading-none text-[#34E6F6]">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <h3 class="mt-5 font-semibold leading-snug">{step.title}</h3>
-            <p class="mt-2 text-ink-soft text-[0.9375rem]">{step.text}</p>
+            <div class="mt-5">
+              <h3 class="text-lg font-bold text-white leading-snug">{step.title}</h3>
+              <p class="mt-1.5 text-sm text-[#C3D0DE] leading-relaxed">{step.text}</p>
+            </div>
           </li>
         ))}
       </ol>

@@ -3,19 +3,19 @@ import { siteConfig, whatsappHref, whatsappLabel } from "../../data/siteConfig";
 import WhatsAppIcon from "../ui/icons/WhatsAppIcon.astro";
 ---
 
-<footer class="relative bg-navy-deep text-white">
-  <!-- Cyan seam across the top -->
-  <span aria-hidden="true" class="block h-[2px] w-full bg-ice"></span>
+<footer class="relative bg-[#030B17] text-white">
+  <!-- Signature 2px cyan seam -->
+  <span aria-hidden="true" class="block h-[2px] w-full bg-[#34E6F6]"></span>
 
-  <div class="wrap py-20 lg:py-28">
-    <!-- Final CTA block -->
-    <div class="grid gap-y-8 lg:grid-cols-12 lg:gap-x-8 lg:items-end">
+  <div class="wrap py-16 lg:py-24">
+    <!-- Final CTA -->
+    <div class="grid gap-y-8 lg:grid-cols-12 lg:gap-x-8 lg:items-center">
       <div class="lg:col-span-8">
-        <h2 class="type-display text-[clamp(2.25rem,4.5vw,3.75rem)] text-white">
+        <h2 class="type-display text-[clamp(2.2rem,4.5vw,3.6rem)] text-white">
           ¿Se dañó tu equipo?
         </h2>
-        <p class="mt-4 text-steel max-w-[48ch]">
-          Cuéntanos qué pasa y en qué sector estás.
+        <p class="mt-3 text-[#B3BEC8] max-w-[46ch]">
+          Escríbenos qué falla presenta y en qué sector te encuentras.
         </p>
       </div>
 
@@ -33,11 +33,11 @@ import WhatsAppIcon from "../ui/icons/WhatsAppIcon.astro";
       </div>
     </div>
 
-    <!-- Hairline rule separating CTA from contact metadata -->
-    <div class="mt-16 lg:mt-20 pt-10 border-t border-steel/30 grid gap-y-6 md:grid-cols-12 md:gap-x-8 text-[0.9375rem]">
+    <!-- Compact footer metadata -->
+    <div class="mt-14 pt-8 border-t border-white/12 grid gap-y-6 md:grid-cols-12 md:gap-x-8 text-sm">
       <div class="md:col-span-5">
         <p class="font-semibold text-white">{siteConfig.name}</p>
-        <p class="mt-1 text-steel">{siteConfig.serviceAreas.join(" · ")}</p>
+        <p class="mt-1 text-[#9FB0C4]">{siteConfig.serviceAreas.join(" · ")}</p>
       </div>
 
       <div class="md:col-span-5 flex flex-col gap-1.5">
@@ -45,19 +45,19 @@ import WhatsAppIcon from "../ui/icons/WhatsAppIcon.astro";
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          class="text-white hover:text-ice w-fit"
+          class="text-white hover:text-[#34E6F6] w-fit transition-colors duration-150"
         >
           WhatsApp {siteConfig.phoneFormatted}
         </a>
         <a
           href={`mailto:${siteConfig.email}`}
-          class="text-steel hover:text-white w-fit break-all"
+          class="text-[#9FB0C4] hover:text-white w-fit break-all transition-colors duration-150"
         >
           {siteConfig.email}
         </a>
       </div>
 
-      <div class="md:col-span-2 md:text-right text-steel">
+      <div class="md:col-span-2 md:text-right text-[#9FB0C4]">
         <p>© {new Date().getFullYear()}</p>
       </div>
     </div>
