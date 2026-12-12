@@ -1,219 +1,112 @@
 ---
-import { siteConfig } from "../../data/siteConfig";
+import fs from "node:fs";
+import path from "node:path";
+import { whatsappHref, whatsappLabel } from "../../data/siteConfig";
 import WhatsAppIcon from "../ui/icons/WhatsAppIcon.astro";
-import ShieldCheckIcon from "../ui/icons/ShieldCheckIcon.astro";
-import ClockFastIcon from "../ui/icons/ClockFastIcon.astro";
-import WrenchToolIcon from "../ui/icons/WrenchToolIcon.astro";
-import SnowflakeIcon from "../ui/icons/SnowflakeIcon.astro";
-import RefrigeratorIcon from "../ui/icons/RefrigeratorIcon.astro";
-import WashingMachineIcon from "../ui/icons/WashingMachineIcon.astro";
-import FlameIcon from "../ui/icons/FlameIcon.astro";
 
-const applianceCards = [
+const headline = "Servicio técnico a domicilio para tu aire acondicionado y tu línea blanca";
+
+// Real photos appear automatically once the files exist in /public.
+const photoExists = (publicPath: string) =>
+  fs.existsSync(path.join(process.cwd(), "public", publicPath));
+
+const lines = [
   {
-    title: "Climatización",
-    specs: "Splits Inverter y Ventana",
-    tag: "Revisión In-Situ",
-    icon: SnowflakeIcon,
+    label: "Línea blanca",
+    items: "Refrigeradoras · Lavadoras · Secadoras · Cocinas y hornos",
+    photo: "/assets/images/equipo/hero-linea-blanca.jpg",
+    alt: "Técnico de Servicio Técnico Mendoza reparando un equipo de línea blanca a domicilio",
+    position: "lg:col-start-4 lg:col-span-3",
+    labelTone: "text-steel-light lg:text-navy",
+    itemsTone: "text-steel lg:text-ink-soft",
   },
   {
-    title: "Refrigeración",
-    specs: "No-Frost y Congeladores",
-    tag: "Control Frío y Motor",
-    icon: RefrigeratorIcon,
+    label: "Climatización",
+    items: "Split · Inverter · Ventana",
+    photo: "/assets/images/equipo/hero-climatizacion.jpg",
+    alt: "Técnico de Servicio Técnico Mendoza dando mantenimiento a un aire acondicionado split",
+    position: "lg:col-start-8 lg:col-span-3",
+    labelTone: "text-ice",
+    itemsTone: "text-steel",
   },
-  {
-    title: "Lavado y Secado",
-    specs: "Carga Frontal y Superior",
-    tag: "Bombas y Rodamientos",
-    icon: WashingMachineIcon,
-  },
-  {
-    title: "Cocinas y Hornos",
-    specs: "Gas y Eléctricas",
-    tag: "Calibración Segura",
-    icon: FlameIcon,
-  },
-];
+].map((line) => ({ ...line, hasPhoto: photoExists(line.photo) }));
+
+const headlineClass =
+  "type-display text-balance text-[clamp(2.75rem,6vw,5.25rem)]";
 ---
 
-<section class="relative min-h-[580px] lg:min-h-[660px] pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden bg-[#0A0F1A] text-white flex items-center">
-  <!-- Cinematic Background Image with Parallax & Dark Gradient Overlays -->
-  <div class="absolute inset-0 overflow-hidden pointer-events-none select-none">
-    <img
-      src="/assets/images/places/guayaquil-2.jpg"
-      alt="Servicio técnico a domicilio en Guayaquil, Samborondón y Durán"
-      class="w-full h-full object-cover opacity-25 scale-105"
-      data-parallax
-      loading="eager"
-      width="1920"
-      height="1080"
-    />
-    <!-- Multi-stage darkening gradients for high contrast readability -->
-    <div class="absolute inset-0 bg-gradient-to-r from-[#0A0F1A] via-[#0A0F1A]/90 to-[#0A0F1A]/60"></div>
-    <div class="absolute inset-0 bg-gradient-to-t from-[#0A0F1A] via-transparent to-[#0A0F1A]/50"></div>
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(37,99,235,0.18),transparent_50%)]"></div>
-  </div>
+<section
+  id="inicio"
+  aria-labelledby="hero-title"
+  class="relative bg-steel-light lg:bg-[linear-gradient(to_right,var(--color-steel-light)_50%,var(--color-navy)_50%)]"
+>
+  <!-- The seam: same split as the logo -->
+  <span
+    aria-hidden="true"
+    class="seam-y hidden lg:block absolute inset-y-0 left-[calc(50%-1px)] w-[2px] bg-ice"
+  ></span>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-      
-      <!-- Left Column: Split Headline, Subtitle and Direct WhatsApp Action -->
-      <div class="lg:col-span-7 space-y-6">
-        <!-- Editorial Kicker Tag -->
-        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wider text-slate-300 uppercase" data-reveal>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 font-bold">
-            <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
-            SERVICIO TÉCNICO MENDOZA
-          </span>
-          <span class="text-slate-500">•</span>
-          <span class="text-slate-300">SAMBORONDÓN · GUAYAQUIL · DURÁN</span>
-        </div>
+  <div class="wrap relative pt-12 lg:pt-20">
+    <!-- One heading; on desktop a clipped white copy covers the right half -->
+    <div class="relative">
+      <h1 id="hero-title" class={`${headlineClass} text-navy`}>{headline}</h1>
+      <p
+        aria-hidden="true"
+        class={`${headlineClass} text-white absolute inset-0 hidden lg:block [clip-path:inset(0_0_0_50%)] select-none pointer-events-none`}
+      >
+        {headline}
+      </p>
+    </div>
 
-        <!-- H1 with GSAP Word-Split Reveal -->
-        <h1
-          class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15] font-display"
-          data-hero-title
-        >
-          Mantenimiento y Reparación de Climatización y Línea Blanca a Domicilio
-        </h1>
-
-        <!-- Subtitle -->
-        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-normal" data-reveal>
-          Especialistas en climatización, refrigeración, lavadoras y cocinas. Diagnóstico honesto en tu presencia, repuestos de calidad y <strong class="text-white font-semibold">garantía por escrito</strong>.
+    <div class="mt-10 lg:mt-16 grid gap-y-10 lg:grid-cols-12 lg:gap-x-8 lg:pb-24">
+      <!-- Intro + primary action -->
+      <div class="lg:col-span-3 lg:self-end pb-2">
+        <p class="text-ink-soft max-w-[40ch]">
+          Guayaquil, Samborondón y Durán. Revisamos el equipo contigo, te damos el presupuesto antes de empezar y la garantía por escrito.
         </p>
-
-        <!-- Direct Actions -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2" data-reveal>
+        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
           <a
-            href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(siteConfig.whatsappMessageDefault)}`}
+            href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="px-7 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-semibold text-sm text-center flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-950/40 active:translate-y-0.5 cursor-pointer"
-            aria-label={`Escribir por WhatsApp a ${siteConfig.name}`}
+            class="btn-whatsapp"
+            data-wa-inline
           >
-            <WhatsAppIcon class="w-4 h-4 fill-current" />
-            <span>Agendar Visita por WhatsApp ({siteConfig.phoneFormatted})</span>
+            <WhatsAppIcon class="w-5 h-5 fill-current" />
+            <span>{whatsappLabel}</span>
           </a>
-
-          <a
-            href="#servicios"
-            class="px-5 py-4 rounded-xl border border-white/20 hover:border-white/40 active:border-white/60 bg-white/5 hover:bg-white/10 text-white text-xs font-semibold text-center flex items-center justify-center cursor-pointer backdrop-blur-sm"
-          >
-            <span>Ver Servicios de Taller</span>
-          </a>
-        </div>
-
-        <!-- Minimalist Proof Strip -->
-        <div
-          class="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-white/10 text-xs text-slate-300"
-          data-stagger-parent
-        >
-          <div class="flex items-center gap-2.5" data-stagger-child>
-            <ClockFastIcon class="w-4 h-4 text-blue-400 shrink-0" />
-            <span>Atención puntual a domicilio</span>
-          </div>
-          <div class="flex items-center gap-2.5" data-stagger-child>
-            <WrenchToolIcon class="w-4 h-4 text-blue-400 shrink-0" />
-            <span>Repuestos de calidad</span>
-          </div>
-          <div class="flex items-center gap-2.5" data-stagger-child>
-            <ShieldCheckIcon class="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>Garantía por escrito</span>
-          </div>
+          <a href="#servicios" class="link-quiet">Ver servicios</a>
         </div>
       </div>
 
-      <!-- Right Column: Glassmorphism Technical Matrix Card -->
-      <div class="lg:col-span-5" data-reveal>
-        <div class="rounded-2xl bg-slate-900/80 border border-white/15 backdrop-blur-md shadow-2xl overflow-hidden max-w-lg mx-auto">
-          <!-- Technical Header Bar -->
-          <div class="px-5 py-3.5 bg-slate-950/70 border-b border-white/10 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span class="text-[11px] font-bold tracking-wider text-slate-200 uppercase font-display">
-                Servicio Técnico a Domicilio
-              </span>
-            </div>
-            <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 font-semibold font-mono">
-              Guayas · 3 Cantones
-            </span>
+      <!-- The two trades. Mobile: navy band below a horizontal seam. Desktop: joins the grid. -->
+      <div
+        class="relative -mx-5 md:-mx-8 px-5 md:px-8 pt-10 pb-12 bg-navy grid grid-cols-2 gap-x-5 gap-y-8 lg:contents"
+      >
+        <span aria-hidden="true" class="seam-x absolute top-0 inset-x-0 h-[2px] bg-ice lg:hidden"></span>
+
+        {lines.map((line) => (
+          <div class={`${line.position} lg:self-end`}>
+            {line.hasPhoto && (
+              <img
+                src={line.photo}
+                alt={line.alt}
+                width="800"
+                height="1000"
+                loading="eager"
+                decoding="async"
+                class="block w-full aspect-[4/5] object-cover rounded-[4px] mb-4"
+              />
+            )}
+            <p
+              class={`font-semibold uppercase ${line.hasPhoto ? "text-sm tracking-[0.08em]" : "text-[1.375rem] tracking-[0.04em]"} ${line.labelTone}`}
+            >
+              {line.label}
+            </p>
+            <p class={`mt-1 text-[0.9375rem] leading-snug ${line.itemsTone}`}>{line.items}</p>
           </div>
-
-          <!-- 2x2 Appliance Showcase Matrix -->
-          <div class="p-4 grid grid-cols-2 gap-3" data-stagger-parent>
-            {applianceCards.map((card) => {
-              const IconComp = card.icon;
-              return (
-                <div class="p-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 flex flex-col justify-between" data-stagger-child>
-                  <div class="flex items-start justify-between gap-2 mb-2">
-                    <div class="w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400 shrink-0">
-                      <IconComp class="w-4 h-4" />
-                    </div>
-                    <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10">
-                      {card.tag}
-                    </span>
-                  </div>
-                  <div>
-                    <h4 class="text-xs font-bold text-white leading-tight font-display">
-                      {card.title}
-                    </h4>
-                    <p class="text-[11px] text-slate-400 mt-0.5 leading-tight">
-                      {card.specs}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <!-- Protocol Commitments Breakdown -->
-          <div class="p-4 bg-slate-950/50 border-t border-white/10 grid grid-cols-1 divide-y divide-white/10 text-xs">
-            <div class="py-2.5 flex items-start justify-between gap-3 first:pt-0">
-              <div class="space-y-0.5">
-                <span class="font-mono text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
-                  Inspección y Diagnóstico
-                </span>
-                <span class="font-semibold text-slate-200">
-                  Prueba instrumental en tu presencia
-                </span>
-              </div>
-              <span class="text-right text-[11px] font-mono text-emerald-400 font-semibold shrink-0">
-                Honesto y claro
-              </span>
-            </div>
-
-            <div class="py-2.5 flex items-start justify-between gap-3">
-              <div class="space-y-0.5">
-                <span class="font-mono text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
-                  Presupuesto Previo
-                </span>
-                <span class="font-semibold text-slate-200">
-                  Desglose formal antes de iniciar
-                </span>
-              </div>
-              <span class="text-right text-[11px] font-mono text-blue-400 font-semibold shrink-0">
-                Sin sorpresas
-              </span>
-            </div>
-
-            <div class="py-2.5 flex items-start justify-between gap-3 last:pb-0">
-              <div class="space-y-0.5">
-                <span class="font-mono text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
-                  Respaldo Técnico
-                </span>
-                <span class="font-semibold text-slate-200">
-                  Garantía por escrito
-                </span>
-              </div>
-              <span class="text-right text-[11px] font-mono text-emerald-400 font-semibold shrink-0">
-                Comprobante físico
-              </span>
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
-
     </div>
   </div>
 </section>

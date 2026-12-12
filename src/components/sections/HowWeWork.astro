@@ -1,0 +1,42 @@
+---
+const steps = [
+  {
+    title: "Nos escribes",
+    text: "Escríbenos por WhatsApp con tu sector y la falla de tu equipo.",
+  },
+  {
+    title: "Revisamos contigo",
+    text: "Revisamos el equipo en tu casa, contigo presente.",
+  },
+  {
+    title: "Presupuesto primero",
+    text: "Te damos el presupuesto antes de empezar, sin cobros sorpresa.",
+  },
+  {
+    title: "Reparación y garantía",
+    text: "Reparamos, dejamos todo limpio y te entregamos la garantía por escrito.",
+  },
+];
+---
+
+<section id="como-trabajamos" aria-labelledby="como-title" class="section">
+  <div class="wrap">
+    <div class="border-t border-steel pt-8 grid gap-y-12 lg:grid-cols-12 lg:gap-x-8">
+      <h2 id="como-title" class="type-display text-[clamp(2rem,3.5vw,3rem)] lg:col-span-4">
+        Cómo trabajamos
+      </h2>
+
+      <ol class="lg:col-span-8 grid gap-y-10 sm:grid-cols-2 sm:gap-x-12 xl:grid-cols-4 xl:gap-x-8">
+        {steps.map((step, index) => (
+          <li>
+            <span aria-hidden="true" class="type-expanded block text-[2rem] leading-none text-steel">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h3 class="mt-5 font-semibold leading-snug">{step.title}</h3>
+            <p class="mt-2 text-ink-soft text-[0.9375rem]">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

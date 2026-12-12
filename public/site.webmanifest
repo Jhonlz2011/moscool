@@ -4,8 +4,8 @@
   "description": "Reparación, mantenimiento e instalación de Neveras, Lavadoras, Secadoras, Aires Acondicionados y Cocinas en Guayaquil, Samborondón y Durán.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0B1120",
-  "theme_color": "#0284C7",
+  "background_color": "#F4F6F8",
+  "theme_color": "#041F44",
   "icons": [
     {
       "src": "/brand/logo.png",

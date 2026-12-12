@@ -1,179 +1,40 @@
 ---
-import { servicesData } from "../../data/services";
-import { siteConfig } from "../../data/siteConfig";
-import SnowflakeIcon from "../ui/icons/SnowflakeIcon.astro";
-import RefrigeratorIcon from "../ui/icons/RefrigeratorIcon.astro";
-import WashingMachineIcon from "../ui/icons/WashingMachineIcon.astro";
-import FlameIcon from "../ui/icons/FlameIcon.astro";
-import CheckIcon from "../ui/icons/CheckIcon.astro";
-import WhatsAppIcon from "../ui/icons/WhatsAppIcon.astro";
+import { servicesData, type ServiceItem } from "../../data/services";
 
-const iconsMap: Record<string, any> = {
-  climatizacion: SnowflakeIcon,
-  refrigeracion: RefrigeratorIcon,
-  "lavado-secado": WashingMachineIcon,
-  "cocinas-hornos": FlameIcon,
-};
-
-const illustrationsMap: Record<string, string> = {
-  climatizacion: "/assets/images/services/aire-condicionado.svg",
-  refrigeracion: "/assets/images/services/refrigerador.svg",
-  "lavado-secado": "/assets/images/services/lavadora.svg",
-  "cocinas-hornos": "/assets/images/services/cocina.svg",
-};
-
-const primaryService = servicesData[0]; // Climatizacion
-const secondaryServices = servicesData.slice(1); // Refrigeracion, Lavado, Cocinas
-const PrimaryIcon = iconsMap[primaryService.id] || SnowflakeIcon;
+const groups: { title: string; items: ServiceItem[] }[] = [
+  { title: "Línea blanca", items: servicesData.filter((s) => s.line === "linea-blanca") },
+  { title: "Climatización", items: servicesData.filter((s) => s.line === "climatizacion") },
+];
 ---
 
-<section id="servicios" class="py-20 lg:py-28 bg-slate-50/70 dark:bg-[#070B14] border-t border-slate-200 dark:border-slate-800/80">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <!-- Section Header -->
-    <div class="max-w-3xl mb-14" data-reveal>
-      <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 block mb-2 font-display">
-        Especialidades Técnicas a Domicilio
-      </span>
-      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight font-display">
-        Líneas de Atención Técnica Residencial
+<section id="servicios" aria-labelledby="servicios-title" class="section">
+  <div class="wrap">
+    <div class="border-t border-steel pt-8 grid gap-y-12 lg:grid-cols-12 lg:gap-x-8">
+      <h2 id="servicios-title" class="type-display text-[clamp(2rem,3.5vw,3rem)] lg:col-span-4">
+        Lo que reparamos
       </h2>
-      <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2.5 leading-relaxed">
-        Soluciones con herramientas de precisión para las 4 líneas clave del hogar en Guayaquil, Samborondón y Durán. Diagnóstico en tu presencia, repuestos verificados y garantía por escrito.
-      </p>
-    </div>
 
-    <!-- Asymmetric Editorial Services Layout -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch" data-stagger-parent>
-      
-      <!-- Featured Hero Card: Climatización (Main Service) -->
-      <div class="lg:col-span-7 flex flex-col" data-stagger-child>
-        <div class="h-full rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col justify-between hover:border-blue-500/40">
+      <div class="lg:col-span-8 grid gap-y-16 md:grid-cols-2 md:gap-x-12">
+        {groups.map((group) => (
           <div>
-            <!-- Visual Schematic Header with high contrast -->
-            <div class="aspect-[16/10] w-full bg-slate-100 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 overflow-hidden relative flex items-center justify-center p-8">
-              <div class="absolute top-4 left-4 flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
-                <span class="text-[11px] font-bold tracking-wider uppercase text-slate-700 dark:text-slate-300 font-display">
-                  {primaryService.category} · Especialidad Principal
-                </span>
-              </div>
-
-              <div class="absolute top-4 right-4">
-                <span class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-white/95 dark:bg-slate-900/95 px-3 py-1 rounded-md border border-emerald-500/30 shadow-sm font-mono">
-                  {primaryService.warrantyText}
-                </span>
-              </div>
-
-              <img
-                src={illustrationsMap[primaryService.id]}
-                alt={primaryService.title}
-                class="max-h-48 w-auto object-contain dark:invert transform hover:scale-105"
-                loading="lazy"
-              />
-            </div>
-
-            <!-- Content Details -->
-            <div class="p-6 sm:p-8">
-              <div class="flex items-center gap-3 mb-3">
-                <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900/50 flex items-center justify-center shrink-0 text-blue-600 dark:text-blue-400">
-                  <PrimaryIcon class="w-4 h-4" />
-                </div>
-                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight font-display">
-                  {primaryService.title}
-                </h3>
-              </div>
-
-              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
-                {primaryService.description}
-              </p>
-
-              <!-- Interventions checklist -->
-              <div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-2.5 font-display">
-                  Intervenciones frecuentes a domicilio:
-                </span>
-                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700 dark:text-slate-300">
-                  {primaryService.included.map((item) => (
-                    <li class="flex items-start gap-2">
-                      <CheckIcon class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+            <h3 class="text-[1.375rem] font-semibold leading-tight">{group.title}</h3>
+            {group.items.map((service) => (
+              <article class="mt-8 pt-6 border-t border-steel">
+                <h4 class="font-semibold leading-snug">{service.title}</h4>
+                <p class="mt-3 text-ink-soft">{service.description}</p>
+                <ul class="mt-5 space-y-2 text-[0.9375rem] leading-snug" aria-label={`Trabajos frecuentes: ${service.category}`}>
+                  {service.included.map((item) => (
+                    <li class="flex gap-3">
+                      <span aria-hidden="true" class="mt-[0.5em] w-1 h-1 shrink-0 bg-ink-soft"></span>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
-            </div>
+              </article>
+            ))}
           </div>
-        </div>
-      </div>
-
-      <!-- Secondary Services Stack (Refrigeración, Lavado, Cocinas) -->
-      <div class="lg:col-span-5 flex flex-col gap-5 sm:gap-6">
-        {secondaryServices.map((service) => {
-          const IconComp = iconsMap[service.id] || SnowflakeIcon;
-          return (
-            <div
-              class="rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:border-blue-500/40 flex flex-col justify-between"
-              data-stagger-child
-            >
-              <div>
-                <div class="flex items-start justify-between gap-3 mb-2.5">
-                  <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900/50 flex items-center justify-center shrink-0 text-blue-600 dark:text-blue-400">
-                      <IconComp class="w-4 h-4" />
-                    </div>
-                    <span class="text-[10px] font-bold tracking-wider uppercase text-blue-600 dark:text-blue-400 font-display">
-                      {service.category}
-                    </span>
-                  </div>
-                  <span class="text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 bg-slate-50 dark:bg-slate-950 px-2 py-0.5 rounded border border-emerald-500/20 font-mono">
-                    {service.warrantyText}
-                  </span>
-                </div>
-
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight mb-2 font-display">
-                  {service.title}
-                </h3>
-
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                  {service.description}
-                </p>
-
-                <!-- Key checklist -->
-                <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 pt-3 border-t border-slate-100 dark:border-slate-800/80">
-                  {service.included.slice(0, 2).map((item) => (
-                    <li class="flex items-start gap-2">
-                      <CheckIcon class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                      <span class="line-clamp-1">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-    </div>
-
-    <!-- Quality Assurance Callout -->
-    <div class="mt-14 sm:mt-16 text-center max-w-2xl mx-auto p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm" data-reveal>
-      <p class="text-base sm:text-lg font-medium text-slate-800 dark:text-slate-200 leading-relaxed">
-        Trabajo constante y aplicación de procesos con altos estándares de calidad, hacen que nuestros clientes sigan prefiriéndonos.
-      </p>
-      <div class="mt-5 flex justify-center">
-        <a
-          href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(siteConfig.whatsappMessageDefault)}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-950/20 active:translate-y-0.5 cursor-pointer"
-          aria-label={`Contactar por WhatsApp a ${siteConfig.name}`}
-        >
-          <WhatsAppIcon class="w-4 h-4 fill-current" />
-          <span>Solicitar Visita Técnica a Domicilio</span>
-        </a>
+        ))}
       </div>
     </div>
-
   </div>
 </section>

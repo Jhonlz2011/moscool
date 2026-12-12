@@ -44,10 +44,16 @@ export const siteConfig: SiteConfig = {
   warrantyPeriod: "Garantía formal por escrito en mano de obra y repuestos instalados.",
   proformaValidity: "Presupuesto formal previo sin compromiso.",
   brandColors: {
-    primary: "#0F172A",
-    secondary: "#0284C7",
-    accent: "#0EA5E9",
-    dark: "#0B1120",
-    light: "#F8FAFC",
+    primary: "#041F44",
+    secondary: "#B3BEC8",
+    accent: "#34E6F6",
+    dark: "#011232",
+    light: "#F4F6F8",
   },
 };
+
+/** Single WhatsApp deep link used by every WhatsApp action on the site. */
+export const whatsappHref = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(siteConfig.whatsappMessageDefault)}`;
+
+/** One label per intent: used on every WhatsApp button. */
+export const whatsappLabel = "Escríbenos por WhatsApp";

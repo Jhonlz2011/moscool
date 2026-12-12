@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets";
+
+// Drop real job photos into src/assets/trabajos/ and this section appears on its own.
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/trabajos/*.{jpg,jpeg,png,webp}",
+  { eager: true },
+);
+
+const photos = Object.entries(files)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([filePath, mod]) => {
+    const name = filePath.split("/").pop()?.replace(/\.[^.]+$/, "") ?? "";
+    const description = name.replace(/[-_]+/g, " ").trim();
+    return {
+      src: mod.default,
+      alt: description
+        ? `Trabajo de Servicio Técnico Mendoza: ${description}`
+        : "Trabajo de Servicio Técnico Mendoza",
+    };
+  });
+---
+
+{photos.length > 0 && (
+  <section aria-labelledby="trabajos-title" class="section">
+    <div class="wrap">
+      <div class="border-t border-steel pt-8 grid gap-y-12 lg:grid-cols-12 lg:gap-x-8">
+        <h2 id="trabajos-title" class="type-display text-[clamp(2rem,3.5vw,3rem)] lg:col-span-4">
+          Trabajos reales
+        </h2>
+        <ul class="lg:col-span-8 grid grid-cols-2 md:grid-cols-3 gap-4">
+          {photos.map((photo) => (
+            <li>
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                widths={[320, 640]}
+                sizes="(min-width: 1024px) 260px, 50vw"
+                class="w-full aspect-[4/3] object-cover rounded-[4px]"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+)}

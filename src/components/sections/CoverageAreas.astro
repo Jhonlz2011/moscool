@@ -1,78 +1,35 @@
 ---
 import { coverageZones } from "../../data/coverage";
-import CheckIcon from "../ui/icons/CheckIcon.astro";
 ---
 
-<section id="cobertura" class="py-20 lg:py-28 bg-slate-50/70 dark:bg-[#070B14] border-t border-slate-200 dark:border-slate-800/80">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <!-- Section Header -->
-    <div class="max-w-3xl mb-14" data-reveal>
-      <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 block mb-2 font-display">
-        Rutas de Asistencia y Cobertura
-      </span>
-      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight font-display">
-        Atención Técnica Directa en tu Domicilio
+<section id="cobertura" aria-labelledby="cobertura-title" class="section">
+  <div class="wrap">
+    <div class="border-t border-steel pt-8 grid gap-y-12 lg:grid-cols-12 lg:gap-x-8">
+      <h2 id="cobertura-title" class="type-display text-[clamp(2rem,3.5vw,3rem)] lg:col-span-4">
+        Dónde atendemos
       </h2>
-      <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2.5 leading-relaxed">
-        Cubrimos los tres cantones principales del Guayas con asistencia técnica inmediata y programada.
-      </p>
+
+      <ul class="lg:col-span-8">
+        {coverageZones.map((zone, index) => (
+          <li
+            class={`grid grid-cols-[1fr_5.5rem] md:grid-cols-[11rem_1fr_10rem] gap-x-5 md:gap-x-8 gap-y-2 py-8 ${index === 0 ? "pt-0" : "border-t border-steel"}`}
+          >
+            <h3 class="type-display text-[2rem] col-start-1 row-start-1">{zone.name}</h3>
+            <p class="text-ink-soft text-[0.9375rem] col-start-1 row-start-2 md:col-start-2 md:row-start-1 md:self-center">
+              {zone.sectors.join(" · ")}
+            </p>
+            <img
+              src={zone.image}
+              alt={`${zone.name}: ${zone.tagline}`}
+              width="320"
+              height="240"
+              loading="lazy"
+              decoding="async"
+              class="col-start-2 row-start-1 row-span-2 md:col-start-3 md:row-span-1 w-full aspect-[4/3] object-cover rounded-[4px]"
+            />
+          </li>
+        ))}
+      </ul>
     </div>
-
-    <!-- Expansive 3-Canton Photographic Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8" data-stagger-parent>
-      {coverageZones.map((zone) => (
-        <div class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col justify-between hover:border-blue-500/40 shadow-sm" data-stagger-child>
-          <div>
-            <!-- Photographic Header with subtle gradient overlay -->
-            <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-900 border-b border-slate-200 dark:border-slate-800">
-              <img
-                src={zone.image}
-                alt={`Servicio técnico a domicilio en ${zone.name}`}
-                class="w-full h-full object-cover group-hover:scale-105"
-                loading="lazy"
-                width="600"
-                height="375"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
-              
-              <!-- Floating Arrival Time Pill -->
-              <div class="absolute top-3.5 right-3.5">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/95 dark:bg-slate-900/95 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 shadow-md backdrop-blur-sm font-mono">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                  <span>{zone.estimatedTime}</span>
-                </span>
-              </div>
-
-              <!-- Zone Title on Photo Base -->
-              <div class="absolute bottom-3.5 left-4 right-4">
-                <h3 class="text-xl font-extrabold text-white tracking-tight drop-shadow-sm font-display">
-                  {zone.name}
-                </h3>
-                <p class="text-xs text-slate-200 font-medium line-clamp-1 drop-shadow-sm mt-0.5">
-                  {zone.tagline}
-                </p>
-              </div>
-            </div>
-
-            <!-- Sectors List -->
-            <div class="p-6">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 block mb-3 font-display">
-                Sectores con Cobertura:
-              </span>
-              <ul class="space-y-2.5 text-xs text-slate-700 dark:text-slate-300">
-                {zone.sectors.map((sec) => (
-                  <li class="flex items-start gap-2">
-                    <CheckIcon class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                    <span class="leading-relaxed">{sec}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-
   </div>
 </section>

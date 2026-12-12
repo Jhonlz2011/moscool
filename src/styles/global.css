@@ -1,62 +1,183 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
+/*
+ * Servicio Técnico Mendoza: minimal design system.
+ * Colors are sampled from the brand logo (silver half / ice half).
+ */
 @theme {
-  --color-brand-primary: #0A0F1A;
-  --color-brand-secondary: #1E40AF;
-  --color-brand-accent: #2563EB;
-  --color-brand-dark: #0A0F1A;
-  --color-brand-card: #111827;
-  --color-brand-border: #1F2937;
-  --color-brand-ice: #FAFBFC;
-  --color-brand-muted: #6B7280;
+  --color-paper: #F4F6F8;
+  --color-steel-light: #E6EAEE;
+  --color-steel: #B3BEC8;
+  --color-navy: #041F44;
+  --color-navy-deep: #011232;
+  --color-ink-soft: #4A5B70;
+  --color-ice: #34E6F6;
+  --color-link: #0A6CB8;
+  --color-whatsapp: #047857;
+  --color-whatsapp-hover: #065F46;
 
-  --font-display: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
-    font-family: var(--font-sans);
-    color-scheme: light dark;
-  }
-
-  html.dark {
-    color-scheme: dark;
-  }
-
-  html:not(.dark) {
+    scroll-padding-top: 5rem;
     color-scheme: light;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: #FAFBFC;
-    color: #111827;
+    background-color: var(--color-paper);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  html.dark body {
-    background-color: #0A0F1A;
-    color: #F1F5F9;
+  h1, h2, h3 {
+    text-wrap: balance;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-navy);
+    color: #FFFFFF;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 3px;
+  }
+
+  :is(.bg-navy, .bg-navy-deep) :focus-visible {
+    outline-color: var(--color-ice);
+  }
+
+  a, button, summary {
+    transition: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out, opacity 150ms ease-out;
   }
 }
 
-/* Accessible reduced motion override */
+@layer components {
+  /* Condensed display type: Archivo width axis */
+  .type-display {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-variation-settings: "wdth" 75;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+  }
+
+  .type-expanded {
+    font-weight: 700;
+    font-stretch: 125%;
+    font-variation-settings: "wdth" 125;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Swiss 12-column container */
+  .wrap {
+    width: 100%;
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  .section {
+    padding-block: 6rem;
+  }
+
+  @media (min-width: 1024px) {
+    .section {
+      padding-block: 9rem;
+    }
+  }
+
+  /* Primary action: WhatsApp only */
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 6px;
+    background-color: var(--color-whatsapp);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .btn-whatsapp:hover {
+    background-color: var(--color-whatsapp-hover);
+  }
+
+  .link-quiet {
+    color: var(--color-link);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  .link-quiet:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* The seam: drawn once on load */
+@keyframes seam-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes seam-draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.seam-y {
+  transform-origin: top;
+  animation: seam-draw 600ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.seam-x {
+  transform-origin: left;
+  animation: seam-draw-x 600ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }

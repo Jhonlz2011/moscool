@@ -1,5 +1,8 @@
+export type ServiceLine = "linea-blanca" | "climatizacion";
+
 export interface ServiceItem {
   id: string;
+  line: ServiceLine;
   title: string;
   category: string;
   description: string;
@@ -10,6 +13,7 @@ export interface ServiceItem {
 export const servicesData: ServiceItem[] = [
   {
     id: "climatizacion",
+    line: "climatizacion",
     title: "Aires Acondicionados Split, Inverter y Ventana",
     category: "Climatización",
     description: "Mantenimiento preventivo y correctivo, limpieza profunda de turbinas y serpentines, corrección de goteos de agua, detección de fugas y recarga de gas refrigerante.",
@@ -23,6 +27,7 @@ export const servicesData: ServiceItem[] = [
   },
   {
     id: "refrigeracion",
+    line: "linea-blanca",
     title: "Neveras, Refrigeradores y Congeladores",
     category: "Refrigeración",
     description: "Reparación de sistemas No-Frost, neveras convencionales, Side-by-Side y congeladores. Solución a problemas de enfriamiento, exceso de escarcha o fallas en el motor.",
@@ -36,6 +41,7 @@ export const servicesData: ServiceItem[] = [
   },
   {
     id: "lavado-secado",
+    line: "linea-blanca",
     title: "Lavadoras y Secadoras Automáticas",
     category: "Lavado y Secado",
     description: "Servicio técnico para lavadoras de carga superior, frontal y secadoras (eléctricas y a gas). Solución a problemas de centrifugado, ruidos fuertes y evacuación de agua.",
@@ -49,6 +55,7 @@ export const servicesData: ServiceItem[] = [
   },
   {
     id: "cocinas-hornos",
+    line: "linea-blanca",
     title: "Cocinas a Gas, Eléctricas y Hornos",
     category: "Cocción",
     description: "Mantenimiento y calibración de cocinas residenciales, empotrables y hornos. Corrección de fugas de gas, regulación de llama y encendido electrónico.",

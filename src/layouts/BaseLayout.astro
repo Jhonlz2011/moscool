@@ -21,7 +21,7 @@ const {
 const canonicalURL = new URL(canonical, siteConfig.url).toString();
 const ogImageURL = new URL(image, siteConfig.url).toString();
 
-// Structured Data: LocalBusiness & HVACBusiness
+// Structured data: LocalBusiness
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "HVACBusiness"],
@@ -33,14 +33,13 @@ const localBusinessSchema = {
   image: `${siteConfig.url}/brand/logo.png`,
   telephone: siteConfig.phone,
   email: siteConfig.email,
-  priceRange: "$$",
   areaServed: siteConfig.serviceAreas.map((area) => ({
     "@type": "City",
     name: area,
   })),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Servicios Técnicos Especializados",
+    name: "Servicios técnicos a domicilio",
     itemListElement: servicesData.map((s, index) => ({
       "@type": "Offer",
       itemOffered: {
@@ -53,7 +52,7 @@ const localBusinessSchema = {
   },
 };
 
-// Structured Data: FAQPage
+// Structured data: FAQPage. Same source as the visible FAQ section.
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -69,43 +68,28 @@ const faqSchema = {
 ---
 
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="servicio técnico mendoza, reparación de aires acondicionados guayaquil, mantenimiento split samborondón, arreglo de lavadoras durán, reparación de neveras guayaquil, servicio técnico a domicilio" />
     <link rel="canonical" href={canonicalURL} />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
 
-    <!-- Zero-FOUC Theme Initialization (2026 Optimized) -->
-    <script is:inline>
-      (function () {
-        try {
-          const stored = localStorage.getItem('theme');
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          const isDark = stored !== null ? stored === 'dark' : prefersDark;
-          if (isDark) {
-            document.documentElement.classList.add('dark');
-          } else {
-            document.documentElement.classList.remove('dark');
-          }
-        } catch (_) {}
-      })();
-    </script>
-
-    <!-- Google Fonts: Inter (Display) & DM Sans (Body) -->
+    <!-- Typeface: Archivo (variable width + weight) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap"
+      rel="stylesheet"
+    />
 
-    <!-- Favicon & Icons -->
+    <!-- Favicon & icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/brand/logo.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFBFC" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0F1A" />
+    <meta name="theme-color" content="#041F44" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -116,51 +100,17 @@ const faqSchema = {
     <meta property="og:site_name" content={siteConfig.name} />
     <meta property="og:locale" content="es_EC" />
 
-    <!-- Twitter Cards -->
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content={canonicalURL} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
 
-    <!-- JSON-LD Structured Data -->
+    <!-- JSON-LD -->
     <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   </head>
-  <body class="min-h-screen bg-[#FAFBFC] text-slate-900 dark:bg-[#0A0F1A] dark:text-slate-100 selection:bg-blue-600 selection:text-white flex flex-col font-sans">
+  <body class="min-h-screen flex flex-col">
     <slot />
-
-    <!-- GSAP Smooth Animations Engine -->
-    <script src="../scripts/animations.ts"></script>
-
-    <!-- Theme Sync & Reactive Toggle Handler -->
-    <script>
-      function setupTheme() {
-        const toggleButtons = document.querySelectorAll('.theme-toggle-btn');
-        toggleButtons.forEach((btn) => {
-          if (btn.hasAttribute('data-bound')) return;
-          btn.setAttribute('data-bound', 'true');
-          btn.addEventListener('click', () => {
-            const isDark = document.documentElement.classList.toggle('dark');
-            try {
-              localStorage.setItem('theme', isDark ? 'dark' : 'light');
-            } catch (_) {}
-            window.dispatchEvent(new CustomEvent('theme-changed', { detail: { theme: isDark ? 'dark' : 'light' } }));
-          });
-        });
-      }
-
-      setupTheme();
-      document.addEventListener('astro:page-load', setupTheme);
-
-      try {
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-          const stored = localStorage.getItem('theme');
-          if (stored === null) {
-            document.documentElement.classList.toggle('dark', e.matches);
-          }
-        });
-      } catch (_) {}
-    </script>
   </body>
 </html>

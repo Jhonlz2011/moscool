@@ -1,16 +1,40 @@
 ---
-import { siteConfig } from "../../data/siteConfig";
+import { siteConfig, whatsappHref, whatsappLabel } from "../../data/siteConfig";
 import WhatsAppIcon from "./icons/WhatsAppIcon.astro";
 ---
 
-<!-- Floating WhatsApp Action Button (Swiss Minimalist FAB - 56x56px) -->
 <a
-  href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(siteConfig.whatsappMessageDefault)}`}
+  id="floating-whatsapp"
+  href={whatsappHref}
   target="_blank"
   rel="noopener noreferrer"
-  class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white flex items-center justify-center shadow-lg shadow-emerald-950/25 cursor-pointer"
-  aria-label={`Contactar por WhatsApp a ${siteConfig.name} (${siteConfig.phoneFormatted})`}
-  role="button"
+  class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-[6px] bg-whatsapp hover:bg-whatsapp-hover text-white border border-white/25 flex items-center justify-center cursor-pointer"
+  aria-label={`${whatsappLabel} (${siteConfig.phoneFormatted})`}
 >
   <WhatsAppIcon class="w-7 h-7 fill-current" />
 </a>
+
+<script>
+  // Hide the floating button while an inline WhatsApp button is on screen.
+  const fab = document.getElementById("floating-whatsapp");
+  const inlineButtons = document.querySelectorAll<HTMLElement>("[data-wa-inline]");
+
+  if (fab && inlineButtons.length > 0 && "IntersectionObserver" in window) {
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        const hide = visible.size > 0;
+        fab.classList.toggle("opacity-0", hide);
+        fab.classList.toggle("pointer-events-none", hide);
+        fab.setAttribute("aria-hidden", String(hide));
+        fab.tabIndex = hide ? -1 : 0;
+      },
+      { threshold: 0.1 },
+    );
+    inlineButtons.forEach((el) => io.observe(el));
+  }
+</script>
