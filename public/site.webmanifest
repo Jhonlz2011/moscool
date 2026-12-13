@@ -1,19 +1,19 @@
 {
   "name": "Servicio Técnico Mendoza",
   "short_name": "Técnico Mendoza",
-  "description": "Reparación, mantenimiento e instalación de Neveras, Lavadoras, Secadoras, Aires Acondicionados y Cocinas en Guayaquil, Samborondón y Durán.",
+  "description": "Reparación y mantenimiento a domicilio de aires acondicionados y línea blanca en Guayaquil, Samborondón y Durán.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F4F6F8",
+  "background_color": "#F4F7FA",
   "theme_color": "#041F44",
   "icons": [
     {
-      "src": "/brand/logo.png",
+      "src": "/brand/icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/brand/logo.png",
+      "src": "/brand/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }

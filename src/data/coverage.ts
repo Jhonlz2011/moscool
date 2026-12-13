@@ -34,7 +34,7 @@ export const coverageZones: ZoneCoverage[] = [
   {
     id: "duran",
     name: "Durán",
-    image: "/assets/images/places/duran-2.jpg",
+    image: "/assets/images/places/duran-clean.webp",
     tagline: "Ciudadelas y zonas comerciales principales",
     sectors: [
       "Urbanizaciones y ciudadelas residenciales",

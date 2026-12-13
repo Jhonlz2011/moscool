@@ -38,7 +38,8 @@ const navLinks = [
         <a
           href={item.href}
           data-nav-target={item.id}
-          class="py-2 text-[var(--text-primary)] hover:text-[var(--accent-active)] underline-offset-8 transition-colors duration-150"
+          data-active="false"
+          class="nav-link py-2 text-[var(--text-primary)] hover:text-[var(--accent-active)] transition-colors duration-150"
         >
           {item.label}
         </a>
@@ -80,31 +81,44 @@ const navLinks = [
     </div>
   </div>
 
-  <!-- Mobile collapsible drawer -->
-  <div id="mobile-menu" class="hidden lg:hidden bg-[var(--bg-surface)] border-t border-[var(--border-subtle)]">
-    <nav aria-label="Navegación móvil" class="wrap py-4 flex flex-col">
-      {navLinks.map((item, index) => (
-        <a
-          href={item.href}
-          data-mobile-nav-target={item.id}
-          class={`mobile-nav-link py-3.5 font-medium text-[var(--text-primary)] hover:text-[var(--accent-active)] ${index === 0 ? "" : "border-t border-[var(--border-subtle)]"}`}
-        >
-          {item.label}
-        </a>
-      ))}
-      <div class="pt-4 mt-2 border-t border-[var(--border-subtle)]">
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-whatsapp w-full"
-        >
-          <WhatsAppIcon class="w-5 h-5 fill-current" />
-          <span>{whatsappLabel}</span>
-        </a>
-      </div>
-    </nav>
+  <!-- Smooth animated mobile collapsible drawer -->
+  <div
+    id="mobile-menu"
+    data-open="false"
+    class="lg:hidden grid grid-rows-[0fr] opacity-0 pointer-events-none data-[open=true]:grid-rows-[1fr] data-[open=true]:opacity-100 data-[open=true]:pointer-events-auto transition-[grid-template-rows,opacity] duration-200 ease-out bg-[var(--bg-surface)] data-[open=true]:border-t border-[var(--border-subtle)]"
+  >
+    <div class="overflow-hidden">
+      <nav aria-label="Navegación móvil" class="wrap py-4 flex flex-col">
+        {navLinks.map((item, index) => (
+          <a
+            href={item.href}
+            data-mobile-nav-target={item.id}
+            class={`mobile-nav-link py-3.5 font-medium text-[var(--text-primary)] hover:text-[var(--accent-active)] ${index === 0 ? "" : "border-t border-[var(--border-subtle)]"}`}
+          >
+            {item.label}
+          </a>
+        ))}
+        <div class="pt-4 mt-2 border-t border-[var(--border-subtle)]">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp w-full"
+          >
+            <WhatsAppIcon class="w-5 h-5 fill-current" />
+            <span>{whatsappLabel}</span>
+          </a>
+        </div>
+      </nav>
+    </div>
   </div>
+
+  <!-- 1.5px GPU-composited scroll progress hairline -->
+  <span
+    id="scroll-progress-bar"
+    aria-hidden="true"
+    class="pointer-events-none absolute bottom-0 left-0 h-[1.5px] w-full bg-[var(--seam-color)] origin-left scale-x-0"
+  ></span>
 </header>
 
 <script>
@@ -113,12 +127,17 @@ const navLinks = [
     const menu = document.getElementById("mobile-menu");
     const hamburgerIcon = document.getElementById("hamburger-icon");
     const closeIcon = document.getElementById("close-icon");
+    const progressBar = document.getElementById("scroll-progress-bar");
 
     if (!menu) return;
 
+    function isOpen(): boolean {
+      return menu?.getAttribute("data-open") === "true";
+    }
+
     function setOpen(open: boolean) {
       if (!menu) return;
-      menu.classList.toggle("hidden", !open);
+      menu.setAttribute("data-open", String(open));
       hamburgerIcon?.classList.toggle("hidden", open);
       hamburgerIcon?.classList.toggle("block", !open);
       closeIcon?.classList.toggle("hidden", !open);
@@ -132,7 +151,7 @@ const navLinks = [
     if (btn) {
       btn.onclick = (e) => {
         e.stopPropagation();
-        setOpen(menu.classList.contains("hidden"));
+        setOpen(!isOpen());
       };
     }
 
@@ -141,7 +160,7 @@ const navLinks = [
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !menu.classList.contains("hidden")) {
+      if (e.key === "Escape" && isOpen()) {
         setOpen(false);
         btn?.focus();
       }
@@ -149,7 +168,7 @@ const navLinks = [
 
     document.addEventListener("click", (e) => {
       const header = menu.closest("header");
-      if (header && !header.contains(e.target as Node) && !menu.classList.contains("hidden")) {
+      if (header && !header.contains(e.target as Node) && isOpen()) {
         setOpen(false);
       }
     });
@@ -161,9 +180,8 @@ const navLinks = [
     function setActive(id: string | null) {
       desktopLinks.forEach((link) => {
         const active = Boolean(id && link.getAttribute("data-nav-target") === id);
+        link.setAttribute("data-active", String(active));
         link.classList.toggle("text-[var(--accent-active)]", active);
-        link.classList.toggle("underline", active);
-        link.classList.toggle("decoration-2", active);
         link.classList.toggle("text-[var(--text-primary)]", !active);
       });
       mobileLinks.forEach((link) => {
@@ -173,8 +191,19 @@ const navLinks = [
       });
     }
 
-    function updateScrollSpy() {
+    function updateOnScroll() {
       const scrollY = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+
+      if (progressBar) {
+        const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+        progressBar.style.transform = `scaleX(${ratio})`;
+      }
+
+      if (window.innerWidth >= 1024 && isOpen()) {
+        setOpen(false);
+      }
+
       if (scrollY < 180) {
         setActive(null);
         return;
@@ -213,14 +242,14 @@ const navLinks = [
       if (ticking) return;
       ticking = true;
       window.requestAnimationFrame(() => {
-        updateScrollSpy();
+        updateOnScroll();
         ticking = false;
       });
     }
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
-    updateScrollSpy();
+    updateOnScroll();
   }
 
   if (document.readyState === "loading") {

@@ -14,7 +14,7 @@ interface Props {
 const {
   title = `${siteConfig.name} | Climatización y Línea Blanca en Guayaquil, Samborondón y Durán`,
   description = siteConfig.description,
-  image = "/brand/logo.png",
+  image = "/brand/og-cover.jpg",
   canonical = Astro.url.href,
 } = Astro.props;
 
@@ -103,7 +103,7 @@ const faqSchema = {
 
     <!-- Favicon & icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/brand/logo.png" />
+    <link rel="apple-touch-icon" href="/brand/icon-192.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" id="meta-theme-color" content="#041F44" />
 
@@ -127,6 +127,12 @@ const faqSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   </head>
   <body class="min-h-screen flex flex-col">
+    <a
+      href="#contenido-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#041F44] focus:text-white focus:font-semibold focus:text-sm focus:border focus:border-[#34E6F6]"
+    >
+      Saltar al contenido principal
+    </a>
     <slot />
 
     <script>

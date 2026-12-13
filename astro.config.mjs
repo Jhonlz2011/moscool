@@ -1,18 +1,12 @@
-import { defineConfig } from 'astro/config';
-import solidJs from '@astrojs/solid-js';
-import sitemap from '@astrojs/sitemap';
-import tailwindcss from '@tailwindcss/vite';
+import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
+import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://zelys.app',
-  integrations: [
-    solidJs(),
-    sitemap(),
-  ],
+  site: "https://zelys.app",
+  integrations: [sitemap()],
   vite: {
-    plugins: [
-      tailwindcss(),
-    ],
+    plugins: [tailwindcss()],
   },
 });

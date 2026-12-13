@@ -17,6 +17,12 @@ const steps = [
     text: "Dejamos limpio y te entregamos tu comprobante.",
   },
 ];
+
+const commitments = [
+  "Revisión abonable si apruebas la reparación",
+  "Repuestos verificados frente a ti",
+  "Comprobante escrito de garantía",
+];
 ---
 
 <section
@@ -70,5 +76,18 @@ const steps = [
         ))}
       </ol>
     </div>
+
+    <!-- Formal backing strip -->
+    <ul
+      class="mt-10 pt-7 border-t border-white/12 flex flex-wrap items-center justify-between gap-4 text-sm text-[#D5E1EE]"
+      data-reveal
+    >
+      {commitments.map((item) => (
+        <li class="inline-flex items-center gap-2.5">
+          <span aria-hidden="true" class="w-2 h-2 rounded-full bg-[#34E6F6] shrink-0"></span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>

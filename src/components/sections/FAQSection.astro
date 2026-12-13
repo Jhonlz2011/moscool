@@ -16,25 +16,88 @@ import { faqsData } from "../../data/faqs";
 
       <div class="lg:col-span-8 space-y-3" data-reveal>
         {faqsData.map((faq) => (
-          <details class="group surface-card px-6 py-5 open:border-[var(--accent-active)]">
+          <details class="faq-item group surface-card px-6 py-5 open:border-[var(--accent-active)] overflow-hidden">
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
               <h3 class="font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-active)] leading-snug">
                 {faq.question}
               </h3>
               <span
                 aria-hidden="true"
-                class="relative w-5 h-5 shrink-0 text-[var(--accent-active)] transition-transform duration-150 group-open:rotate-45"
+                class="relative w-5 h-5 shrink-0 text-[var(--accent-active)] transition-transform duration-200 ease-out group-open:rotate-45"
               >
                 <span class="absolute inset-x-0.5 top-1/2 h-[1.5px] -translate-y-1/2 bg-current"></span>
                 <span class="absolute inset-y-0.5 left-1/2 w-[1.5px] -translate-x-1/2 bg-current"></span>
               </span>
             </summary>
-            <p class="mt-3 pt-3 border-t border-[var(--border-subtle)] text-[0.95rem] text-[var(--text-muted)] max-w-[62ch]">
-              {faq.answer}
-            </p>
+            <div class="faq-body">
+              <p class="mt-3 pt-3 border-t border-[var(--border-subtle)] text-[0.95rem] text-[var(--text-muted)] max-w-[62ch]">
+                {faq.answer}
+              </p>
+            </div>
           </details>
         ))}
       </div>
     </div>
   </div>
 </section>
+
+<script>
+  function setupSmoothFaqs() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    document.querySelectorAll<HTMLDetailsElement>("details.faq-item").forEach((details) => {
+      if (details.dataset.bound === "true") return;
+      details.dataset.bound = "true";
+
+      const summary = details.querySelector("summary");
+      if (!summary) return;
+
+      let anim: Animation | null = null;
+
+      summary.addEventListener("click", (e) => {
+        e.preventDefault();
+        anim?.cancel();
+
+        const startHeight = `${details.offsetHeight}px`;
+        if (details.open) {
+          const endHeight = `${summary.offsetHeight + 40}px`;
+          anim = details.animate(
+            { height: [startHeight, endHeight] },
+            { duration: 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+          );
+          anim.onfinish = () => {
+            details.open = false;
+            details.style.height = "";
+            anim = null;
+          };
+          anim.oncancel = () => {
+            details.style.height = "";
+          };
+        } else {
+          details.style.height = startHeight;
+          details.open = true;
+          window.requestAnimationFrame(() => {
+            const endHeight = `${details.scrollHeight}px`;
+            anim = details.animate(
+              { height: [startHeight, endHeight] },
+              { duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+            );
+            anim.onfinish = () => {
+              details.style.height = "";
+              anim = null;
+            };
+            anim.oncancel = () => {
+              details.style.height = "";
+            };
+          });
+        }
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupSmoothFaqs);
+  } else {
+    setupSmoothFaqs();
+  }
+</script>

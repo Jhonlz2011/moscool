@@ -1,7 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#0F172A" />
-  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#0284C7" stroke-width="2" stroke-opacity="0.5"/>
-  <path d="M32 12V52M12 32H52M18 18L46 46M18 46L46 18" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="32" cy="32" r="6" fill="#0284C7" stroke="#FFFFFF" stroke-width="2"/>
-  <path d="M26 16L32 12L38 16M26 48L32 52L38 48M16 26L12 32L16 38M48 26L52 32L48 38" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="silverHalf" x1="12" y1="14" x2="32" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#ABB8C6"/>
+    </linearGradient>
+    <linearGradient id="iceHalf" x1="32" y1="14" x2="52" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7AF2FD"/>
+      <stop offset="1" stop-color="#0A85D9"/>
+    </linearGradient>
+    <clipPath id="leftClip">
+      <rect x="0" y="0" width="32" height="64"/>
+    </clipPath>
+    <clipPath id="rightClip">
+      <rect x="32" y="0" width="32" height="64"/>
+    </clipPath>
+  </defs>
+
+  <!-- Deep navy shield -->
+  <rect width="64" height="64" rx="15" fill="#041F44"/>
+
+  <!-- Split perimeter ring: left silver, right ice-cyan -->
+  <rect x="2.25" y="2.25" width="59.5" height="59.5" rx="13" stroke="#B3BEC8" stroke-opacity="0.55" stroke-width="1.5" clip-path="url(#leftClip)"/>
+  <rect x="2.25" y="2.25" width="59.5" height="59.5" rx="13" stroke="#34E6F6" stroke-opacity="0.85" stroke-width="1.5" clip-path="url(#rightClip)"/>
+
+  <!-- Subtle center seam -->
+  <line x1="32" y1="5" x2="32" y2="59" stroke="#34E6F6" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Bold geometric Mendoza "M" — left half silver -->
+  <path
+    d="M12 49V15h8.6L32 31.8 43.4 15H52v34h-8.4V29.6L34.8 42.4h-5.6L20.4 29.6V49H12Z"
+    fill="url(#silverHalf)"
+    clip-path="url(#leftClip)"
+  />
+
+  <!-- Bold geometric Mendoza "M" — right half ice-cyan -->
+  <path
+    d="M12 49V15h8.6L32 31.8 43.4 15H52v34h-8.4V29.6L34.8 42.4h-5.6L20.4 29.6V49H12Z"
+    fill="url(#iceHalf)"
+    clip-path="url(#rightClip)"
+  />
 </svg>

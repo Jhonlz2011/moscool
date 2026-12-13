@@ -3,21 +3,26 @@ import fs from "node:fs";
 import path from "node:path";
 import { servicesData } from "../../data/services";
 import { buildWhatsappUrl } from "../../data/siteConfig";
+import ServiceSchematic from "../ui/schematics/ServiceSchematic.astro";
 
-const resolveServiceImage = (id: string, defaultImage: string) => {
+const resolveCustomPhoto = (id: string): string | null => {
   for (const ext of ["jpg", "webp", "png"]) {
     const candidate = `/assets/images/services/${id}.${ext}`;
     if (fs.existsSync(path.join(process.cwd(), "public", candidate))) {
       return candidate;
     }
   }
-  return defaultImage;
+  return null;
 };
 
 const items = servicesData.map((s) => ({
   ...s,
-  resolvedImage: resolveServiceImage(s.id, s.image),
+  customPhoto: resolveCustomPhoto(s.id),
   href: buildWhatsappUrl(s.whatsappMessage),
+  symptomLinks: s.symptoms.map((sym) => ({
+    label: sym.label,
+    href: buildWhatsappUrl(sym.message),
+  })),
 }));
 ---
 
@@ -29,7 +34,7 @@ const items = servicesData.map((s) => ({
           Lo que reparamos
         </h2>
         <p class="mt-2 text-[var(--text-muted)]">
-          Soluciones rápidas en tu domicilio para las cuatro líneas del hogar.
+          Toca la falla de tu equipo para abrir WhatsApp con tu consulta lista.
         </p>
       </div>
     </div>
@@ -43,23 +48,27 @@ const items = servicesData.map((s) => ({
           style={`--reveal-delay: ${idx * 70}ms`}
         >
           <div>
-            <!-- Visual Frame -->
+            <!-- Visual Frame (Uncropped Inline Animated Schematic or Optional Real Photo) -->
             <div class="relative h-52 sm:h-60 w-full overflow-hidden bg-[#061326] border-b border-[var(--border-subtle)]">
-              <img
-                src={service.resolvedImage}
-                alt={service.imageAlt}
-                width="640"
-                height="360"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-              />
-              <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md bg-[#041226]/85 text-[#34E6F6] border border-[#34E6F6]/30 text-xs font-semibold">
+              {service.customPhoto ? (
+                <img
+                  src={service.customPhoto}
+                  alt={service.imageAlt}
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+              ) : (
+                <ServiceSchematic id={service.id} />
+              )}
+              <span class="absolute top-3 left-3.5 z-20 px-2.5 py-1 rounded-md bg-[#041226]/90 text-[#34E6F6] border border-[#34E6F6]/30 text-xs font-semibold">
                 {service.category}
               </span>
             </div>
 
-            <!-- Concise Copy -->
+            <!-- Concise Copy + 1-Tap Interactive Symptom Chips -->
             <div class="p-6 sm:p-7">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 class="type-display text-2xl sm:text-[1.65rem] text-[var(--text-primary)]">
@@ -74,18 +83,25 @@ const items = servicesData.map((s) => ({
                 {service.description}
               </p>
 
-              <!-- 3 Scannable Tags -->
-              <ul class="mt-4 flex flex-wrap gap-2" aria-label={`Especialidades en ${service.title}`}>
-                {service.tags.map((tag) => (
-                  <li class="px-2.5 py-1 rounded-md bg-[var(--bg-subtle)] text-[var(--text-primary)] text-xs font-medium">
-                    {tag}
-                  </li>
+              <!-- 1-Tap Symptom Launcher Chips -->
+              <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label={`Fallas frecuentes en ${service.title}`}>
+                {service.symptomLinks.map((sym) => (
+                  <a
+                    href={sym.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)] hover:border-[var(--accent-active)] hover:text-[var(--accent-active)] text-[var(--text-primary)] text-xs font-medium transition-colors duration-150"
+                    title={`Consultar por: ${sym.label}`}
+                  >
+                    <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-[var(--seam-color)]"></span>
+                    <span>{sym.label}</span>
+                  </a>
                 ))}
-              </ul>
+              </div>
             </div>
           </div>
 
-          <!-- Quiet Direct Appliance Action (no green-button clutter) -->
+          <!-- Quiet Direct Appliance Action -->
           <div class="px-6 sm:px-7 pb-6 pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between">
             <a
               href={service.href}
